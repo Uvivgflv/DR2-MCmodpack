@@ -56,6 +56,10 @@
     "show_tree_block_counts": true,
     "show_num_chops_remaining": true
   },
+  "midnight": {
+    "traditional_age": true,
+    "nightstag": true
+  },
   "fallen_gems_affixes": {
     "entity_affixes": true,
     "deadeye_marked": true

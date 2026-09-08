@@ -22,6 +22,7 @@ shaderpacks/.cache/
 #========MODS===============
 mods/
 !kubejs/server_scripts/tweak/pack/mods
+debug_pack_logs/
 
 #========KUBEJS=============
 kubejs/exported/

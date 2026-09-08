@@ -66,6 +66,17 @@
         "value": 100
       }
     },
+    "parcool:parcool.horizontal_wall_run.duration": {
+      "enabled": false,
+      "min": {
+        "default": 0,
+        "value": 0
+      },
+      "max": {
+        "default": 10000,
+        "value": 10000
+      }
+    },
     "irons_spellbooks:nature_magic_resist": {
       "enabled": false,
       "min": {
@@ -242,6 +253,17 @@
         "value": 1024
       }
     },
+    "parcool:parcool.stamina_recovery": {
+      "enabled": false,
+      "min": {
+        "default": 1,
+        "value": 1
+      },
+      "max": {
+        "default": 10000,
+        "value": 10000
+      }
+    },
     "minecraft:zombie.spawn_reinforcements": {
       "enabled": true,
       "min": {
@@ -330,6 +352,17 @@
         "value": 100
       }
     },
+    "parcool:parcool.breakfall.damage_reduction": {
+      "enabled": false,
+      "min": {
+        "default": 0,
+        "value": 0
+      },
+      "max": {
+        "default": 1,
+        "value": 1
+      }
+    },
     "forge:block_reach": {
       "enabled": false,
       "min": {
@@ -361,6 +394,17 @@
       "max": {
         "default": 1024,
         "value": 1024
+      }
+    },
+    "parcool:parcool.fast_swim.speed": {
+      "enabled": false,
+      "min": {
+        "default": 0,
+        "value": 0
+      },
+      "max": {
+        "default": 10,
+        "value": 10
       }
     },
     "tconstruct:generic.safe_fall_distance": {
@@ -682,6 +726,17 @@
         "value": 2048
       }
     },
+    "midnight:malignant_armor": {
+      "enabled": false,
+      "min": {
+        "default": 0,
+        "value": 0
+      },
+      "max": {
+        "default": 1024,
+        "value": 1024
+      }
+    },
     "attributeslib:overheal": {
       "enabled": false,
       "min": {
@@ -924,6 +979,17 @@
         "value": 1
       }
     },
+    "parcool:parcool.fast_run.speed": {
+      "enabled": false,
+      "min": {
+        "default": 0,
+        "value": 0
+      },
+      "max": {
+        "default": 10,
+        "value": 10
+      }
+    },
     "parcool:stamina_recovery": {
       "enabled": false,
       "min": {
@@ -1010,6 +1076,17 @@
       "max": {
         "default": 1024,
         "value": 1024
+      }
+    },
+    "parcool:parcool.max_stamina": {
+      "enabled": false,
+      "min": {
+        "default": 10,
+        "value": 10
+      },
+      "max": {
+        "default": 10000,
+        "value": 10000
       }
     },
     "gtbcs_spell_lib:elemental_permeability": {
@@ -1417,6 +1494,17 @@
       "max": {
         "default": 10,
         "value": 10
+      }
+    },
+    "parcool:parcool.slide_down.deceleration": {
+      "enabled": false,
+      "min": {
+        "default": 0,
+        "value": 0
+      },
+      "max": {
+        "default": 1,
+        "value": 1
       }
     },
     "attributeslib:life_steal": {

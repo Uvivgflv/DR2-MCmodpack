@@ -3,11 +3,15 @@
 //#region Worldgen events
 GTCEuServerEvents.oreVeins(event => {
     AllOreVeinsEvent(event);
+    GTOreVeinsTwilightRegistriesEvent(event);
+    GTOreVeinsOverworldRegistriesEvent(event);
+    GTOreVeinsAlphaRegistriesEvent(event);
 })
 //#endregion
 
 //#region Tags events
 ServerEvents.tags('item', event => {
+    JEITagsEvent(event);
     DRPItemTagEvent(event);
     TConstructTagsEvent(event);
     FDelightTagEvent(event);
@@ -30,7 +34,7 @@ ServerEvents.recipes(event => {
     TConstructStationsRecipesEvent(event);
     GTCEuRecipesEvent(event);
     GTCEuMachineRecipesEvent(event);
-    FDelightRecipesEvent(event);
+    FDelightOriginRecipesEvent(event);
     //MinecraftRecipesEvent(event); //may be usless 'cause all in DRPRecipesEvent
     
 });

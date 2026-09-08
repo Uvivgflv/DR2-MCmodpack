@@ -1,5 +1,5 @@
 //priority 200
-const FDelightRecipesEvent = (event) => {
+const FDelightOriginRecipesEvent = (event) => {
     //#region composts
     event.shapeless('farmersdelight:organic_compost',
         [
