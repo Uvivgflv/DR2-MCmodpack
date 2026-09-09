@@ -28,7 +28,7 @@ BlockEvents.modification((event) => {
 
 })
 
-GTCEuStartupEvents.registry('gtceu:material_icon_sets', (event) => {
+GTCEuStartupEvents.registry('gtceu:material_icon_set', (event) => {
   MaterialIconSetsRegistriesEvent(event);
 });
 
