@@ -21,7 +21,7 @@ StartupEvents.registry('item', (event) => {
 });
 
 ItemEvents.modification((event) =>{
-  ItemModificationEvents(event);
+  //ItemModificationEvents(event);
 });
 
 BlockEvents.modification((event) => {
