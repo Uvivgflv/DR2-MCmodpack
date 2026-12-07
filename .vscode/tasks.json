@@ -1,9 +1,9 @@
 {
     "version": "2.0.0",
     "tasks": [{
-        "label": "openccode",
+        "label": "opencode",
         "type": "shell",
-        "command": "odencode",
+        "command": "opencode",
         "options": { "cwd": "${workspaceFolder}"},
         "runOptions": { "runOn": "folderOpen"},
         "problemMatcher": []

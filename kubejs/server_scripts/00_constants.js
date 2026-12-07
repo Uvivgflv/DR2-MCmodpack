@@ -95,7 +95,9 @@ global.BLOCK = 1296;
 global.SECOND = 20;
 global.MINUTE = 1200;
 
-//ids all vanila greg ore veins
+/*
+ids all vanila greg ore (dead weight or debug)
+*/
 global.AllVeins = [
         'gtceu:redstone_vein',
         'gtceu:copper_tin_vein',

@@ -14,6 +14,12 @@ const OreBlockRegistriesEvent = (event) => {
         .materialIconType(GTMaterialIconType.ore)
         .generationCondition(ItemGenerationCondition.hasOreProperty)
      */
+    event.create('depthrock', 'ore')
+        .stateSupplier(() => Block.getBlock('undergarden:depthrock').defaultBlockState())
+        .baseModelLocation('undergarden:block/depthrock')
+        .unificationEnabled(true)
+        .materialIconType(GTMaterialIconType.ore)
+        .generationCondition(ItemGenerationCondition.hasOreProperty)
 };
 
 const OreLayersRegistriesEvent = (event) => {
@@ -28,6 +34,10 @@ const OreLayersRegistriesEvent = (event) => {
     event.create("alpha")
         .targets('minecraft:stone', "#minecraft:stone_ore_replaceables")
         .dimensions('alpha_below:alpha_world')
+
+    event.create("undergarden")
+        .targets('undergarden:depthrock')
+        .dimensions('undergarden:undergarden')
     
 };
 
@@ -65,6 +75,8 @@ const AlphaBelowMaterialRegistriesEvent = (event) => {
         );
 };
 
+//const TWMaterialRegistriesEvent = (event) => {};
+
 const OWMaterialRegistruesEvent = (event) => {
     event.create('bithum_coal') //posiply set 16000 burn ticks 
         .gem().ore()
@@ -75,4 +87,52 @@ const OWMaterialRegistruesEvent = (event) => {
             GTMaterialFlags.FLAMMABLE,
             GTMaterialFlags.DISABLE_MATERIAL_RECIPES
         );
+};
+
+const UGMaterialRegisteriesEvent = (event) => {
+    event.create('cloggrum')
+        .ingot().ore()
+        .components('4x iron', ' ammonia')
+        .color(0xaf8737).secondaryColor(0x4d3300)
+        .iconSet(GTMaterialIconSet.DULL)
+        .flags(
+            GTMaterialFlags.DISABLE_DECOMPOSITION,
+            GTMaterialFlags.GENERATE_PLATE,
+            GTMaterialFlags.GENERATE_BOLT_SCREW,
+            GTMaterialFlags.GENERATE_DENSE
+        );
+    
+    event.create('froststeel')
+        .ingot().ore()
+        .components('iron', '2x coal')
+        .color(0x57dbdb).secondaryColor(0x338080)
+        .iconSet(GTMaterialIconSet.DULL)
+        .flags(
+            GTMaterialFlags.DISABLE_DECOMPOSITION,
+            GTMaterialFlags.GENERATE_PLATE,
+            GTMaterialFlags.GENERATE_BOLT_SCREW,
+            GTMaterialFlags.GENERATE_DENSE
+        );
+    
+    event.create('utherium')
+        .gem().ore()
+        .components('aluminium', 'oxygen', '4x sulfur')
+        .color(0xb30000).secondaryColor(0x330000)
+        .iconSet(GTMaterialIconSet.GEM_VERTICAL)
+        .flags(
+            GTMaterialFlags.DISABLE_DECOMPOSITION,
+            GTMaterialFlags.GENERATE_DENSE
+        );
+
+    event.create('regalium')
+        .gem().ore()
+        .components('aluminium', '2x titanium', '4x oxygen')
+        .color(0xffff00).secondaryColor(0x808000)
+        .iconSet(GTMaterialIconSet.GEM_VERTICAL)
+        .flags(
+            GTMaterialFlags.DISABLE_DECOMPOSITION,
+            GTMaterialFlags.GENERATE_DENSE
+        );
+
+    
 };

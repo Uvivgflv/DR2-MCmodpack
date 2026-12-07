@@ -5,7 +5,7 @@ GTCEuServerEvents.oreVeins(event => {
     AllOreVeinsEvent(event);
     GTOreVeinsTwilightRegistriesEvent(event);
     GTOreVeinsOverworldRegistriesEvent(event);
-    GTOreVeinsAlphaRegistriesEvent(event);
+    GTOreVeinsAlphaRegistriesEvent(event);   
 })
 //#endregion
 

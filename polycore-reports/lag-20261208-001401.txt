@@ -1,0 +1,68 @@
+Polycore lag analysis - 2026-12-08 00:14 (automatic, the server was lagging)
+30 s, 617 ticks, 398 entities and block entities measured. Worst tick 144.8 ms.
+RESULT: 20.7 ms per tick (20.0 TPS). Main cause: Entities (13.3 ms). Top source: born_in_chaos_v1:corpse_fish at overworld 22 48 4 (0.16 ms)
+
+=== Where the tick time goes (average ms per tick; 50 ms = 20 TPS)
+  Entities                          13.33 ms
+  Mob spawning & random ticks        3.76 ms
+  Chunk loading & saving             1.91 ms
+  Network & chunk sending            1.09 ms
+  Other mods & vanilla               0.36 ms
+  Redstone & scheduled ticks         0.16 ms
+  Block entities                     0.09 ms
+  Polycore tasks                     0.00 ms
+  Datapack functions                 0.00 ms
+  Autosave                           0.00 ms
+
+=== Costliest sources
+   1.   0.159 ms  entity        born_in_chaos_v1:corpse_fish
+    at overworld 22 48 4
+   2.   0.159 ms  entity        born_in_chaos_v1:corpse_fish
+    at overworld 1 58 1
+   3.   0.144 ms  entity        twilightforest:raven
+    at twilightforest:twilight_forest 202 6 1675
+   4.   0.133 ms  entity        born_in_chaos_v1:corpse_fish
+    at overworld 4 54 -1
+   5.   0.132 ms  entity        minecraft:wolf
+    at overworld -10 67 93
+   6.   0.125 ms  entity        minecraft:zombie
+    at overworld -125 31 65
+   7.   0.122 ms  entity        born_in_chaos_v1:corpse_fish
+    at overworld -12 56 -5
+   8.   0.122 ms  entity        born_in_chaos_v1:corpse_fish
+    at overworld 4 62 8
+   9.   0.118 ms  entity        twilightforest:lower_goblin_knight
+    at twilightforest:twilight_forest 289 -5 1535
+  10.   0.113 ms  entity        alexsmobs:raccoon
+    at overworld -131 64 -1
+
+=== By type
+    1.068 ms     21 x minecraft:skeleton (entity)
+    0.823 ms      8 x born_in_chaos_v1:corpse_fish (entity)
+    0.815 ms     19 x twilightforest:helmet_crab (entity)
+    0.735 ms     18 x minecraft:zombie (entity)
+    0.583 ms     15 x minecraft:pig (entity)
+    0.571 ms     16 x alexsmobs:cockroach (entity)
+    0.549 ms     13 x minecraft:bat (entity)
+    0.532 ms      8 x alexsmobs:raccoon (entity)
+    0.524 ms      9 x twilightforest:blockchain_goblin (entity)
+    0.448 ms      8 x twilightforest:kobold (entity)
+
+=== By mod
+    5.235 ms  minecraft
+    2.766 ms  twilightforest
+    1.485 ms  born_in_chaos_v1
+    1.154 ms  alexsmobs
+    0.936 ms  aquaculture
+    0.345 ms  graveyard
+    0.310 ms  creeperoverhaul
+    0.182 ms  quark
+
+=== Busiest chunks
+    0.605 ms  overworld chunk 0, 0 (blocks 8, 8): 10 entities, 0 block entities
+    0.428 ms  twilightforest:twilight_forest chunk 14, 96 (blocks 232, 1544): 9 entities, 0 block entities
+    0.426 ms  twilightforest:twilight_forest chunk 18, 96 (blocks 296, 1544): 8 entities, 0 block entities
+    0.314 ms  twilightforest:twilight_forest chunk 19, 96 (blocks 312, 1544): 10 entities, 0 block entities
+    0.295 ms  overworld chunk -9, -1 (blocks -136, -8): 5 entities, 0 block entities
+
+Times are averages per tick over the analysis. Entities include their passengers.

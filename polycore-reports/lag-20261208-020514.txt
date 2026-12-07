@@ -1,0 +1,68 @@
+Polycore lag analysis - 2026-12-08 02:05 (automatic, the server was lagging)
+30 s, 676 ticks, 279 entities and block entities measured. Worst tick 267.1 ms.
+RESULT: 11.7 ms per tick (20.0 TPS). Main cause: Entities (6.3 ms). Top source: minecraft:item at overworld -46 23 -52 (0.17 ms)
+
+=== Where the tick time goes (average ms per tick; 50 ms = 20 TPS)
+  Entities                           6.26 ms
+  Chunk loading & saving             1.66 ms
+  Network & chunk sending            1.52 ms
+  Mob spawning & random ticks        1.42 ms
+  Redstone & scheduled ticks         0.33 ms
+  Other mods & vanilla               0.33 ms
+  Block entities                     0.15 ms
+  Polycore tasks                     0.01 ms
+  Datapack functions                 0.00 ms
+  Autosave                           0.00 ms
+
+=== Costliest sources
+   1.   0.171 ms  entity        minecraft:item
+    at overworld -46 23 -52
+   2.   0.165 ms  entity        midnight:nightshade
+    at overworld -4722 16 231
+   3.   0.137 ms  entity        oceanicrealms:crab
+    at overworld -4748 63 245
+   4.   0.129 ms  entity        minecraft:frog
+    at overworld -4744 63 280
+   5.   0.120 ms  entity        minecraft:frog
+    at overworld -4741 63 282
+   6.   0.112 ms  entity        minecraft:frog
+    at overworld -4748 63 285
+   7.   0.098 ms  entity        minecraft:frog
+    at overworld -4750 63 282
+   8.   0.094 ms  entity        minecraft:pig
+    at overworld -4787 62 252
+   9.   0.091 ms  entity        minecraft:skeleton
+    at overworld -4746 14 252
+  10.   0.091 ms  entity        minecraft:pig
+    at overworld -4783 63 253
+
+=== By type
+    0.832 ms     44 x minecraft:item (entity)
+    0.772 ms     15 x minecraft:bat (entity)
+    0.684 ms     11 x oceanicrealms:crab (entity)
+    0.552 ms     13 x minecraft:skeleton (entity)
+    0.459 ms      4 x minecraft:frog (entity)
+    0.401 ms     11 x minecraft:zombie (entity)
+    0.363 ms      9 x creeperoverhaul:dripstone_creeper (entity)
+    0.323 ms      4 x minecraft:pig (entity)
+    0.165 ms      1 x midnight:nightshade (entity)
+    0.164 ms      5 x minecraft:spider (entity)
+
+=== By mod
+    3.839 ms  minecraft
+    0.742 ms  born_in_chaos_v1
+    0.684 ms  oceanicrealms
+    0.459 ms  creeperoverhaul
+    0.165 ms  midnight
+    0.151 ms  irons_spellbooks
+    0.141 ms  alexsmobs
+    0.013 ms  apotheosis
+
+=== Busiest chunks
+    1.107 ms  overworld chunk -297, 15 (blocks -4744, 248): 17 entities, 0 block entities
+    0.816 ms  overworld chunk -296, 14 (blocks -4728, 232): 16 entities, 0 block entities
+    0.540 ms  overworld chunk -297, 17 (blocks -4744, 280): 6 entities, 0 block entities
+    0.392 ms  overworld chunk -299, 15 (blocks -4776, 248): 7 entities, 0 block entities
+    0.241 ms  overworld chunk -296, 15 (blocks -4728, 248): 6 entities, 1 block entities
+
+Times are averages per tick over the analysis. Entities include their passengers.

@@ -50,6 +50,7 @@
     "deep_dark_regrowth:grimstone",
     "minecraft:dripstone_block",
     "immersive_weathering:permafrost",
-    "immersive_weathering:grassy_permafrost"
+    "immersive_weathering:grassy_permafrost",
+    "undergarden:sediment"
   ]
 }

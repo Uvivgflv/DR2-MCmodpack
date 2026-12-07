@@ -13,17 +13,17 @@
 	#Range: > 0
 	bananaChance = 200
 	#Whether spiders should target fly mobs.
-	spidersAttackFlies = true
+	spidersAttackFlies = false
 	#Whether wolves should target moose mobs.
-	wolvesAttackMoose = true
+	wolvesAttackMoose = false
 	#Whether polar bears should target seal mobs.
-	polarBearsAttackSeals = true
+	polarBearsAttackSeals = false
 	#Whether cats, ocelots and foxes should target jerboa mobs.
 	catsAndFoxesAttackJerboas = true
 	#Whether dolphins should target flying fish mobs.
 	dolphinsAttackFlyingFish = true
 	#Whether lava can be bottled with a right click of a glass bottle.
-	lavaBottleEnabled = true
+	lavaBottleEnabled = false
 	#Whether bone serpents are neutral or hostile.
 	neutralBoneSerpents = false
 	#Whether mimicubes spawns should be restricted solely to the end city structure or to whatever biome is specified in their respective biome config.
@@ -33,7 +33,7 @@
 	#Blacklist for items that mimicream cannot make a copy of. Ex: "minecraft:stone_sword", "alexsmobs:blood_sprayer"
 	mimicreamBlacklist = ["alexsmobs:blood_sprayer", "alexsmobs:hemolymph_blaster"]
 	#Whether wild raccoons steal food from chests.
-	raccoonStealFromChests = true
+	raccoonStealFromChests = false
 	#Whether wild crows steal crops from farmland.
 	crowsStealCrops = true
 	#Whether fish oil gives players a special levitation effect.
@@ -61,12 +61,12 @@
 	#True if straddleboard enchants are enabled.
 	straddleboardEnchants = true
 	#Whether emu should target skeletons.
-	emuTargetSkeletons = true
+	emuTargetSkeletons = false
 	#Percent chance for emu leggings to dodge projectile attacks.
 	#Range: 0.0 ~ 1.0
 	emuPantsDodgeChance = 0.45
 	#Whether cachalots can destroy wood blocks if angry.
-	cachalotDestruction = true
+	cachalotDestruction = false
 	#Relative volume of cachalot whales compared to other animals. Note that irl they are the loudest animal. Turn this down if you find their clicks annoying.
 	#Range: 0.0 ~ 10.0
 	cachalotVolume = 3.0
@@ -97,7 +97,7 @@
 	#Whether the void worm boss is summonable or not, via the mysterious worm item.
 	voidWormSummonable = true
 	#Whether seagulls should steal food out of players' hotbar slots.
-	seagullStealing = true
+	seagullStealing = false
 	#List of items that seagulls cannot take from players.
 	seagullStealingBlacklist = []
 	#Whether the Clinging Potion effect should flip the screen. Warning: may cause nausea.
@@ -280,7 +280,7 @@
 	sealSpawnRolls = 0
 	#Spawn Weight, added to a pool of other mobs for each biome. Higher number = higher chance of spawning. 0 = disable spawn
 	#Range: 0 ~ 1000
-	cockroachSpawnWeight = 4
+	cockroachSpawnWeight = 20
 	#Random roll chance to enable mob spawning. Higher number = lower chance of spawning
 	#Range: > 0
 	cockroachSpawnRolls = 0
@@ -316,7 +316,7 @@
 	spectreSpawnRolls = 5
 	#Spawn Weight, added to a pool of other mobs for each biome. Higher number = higher chance of spawning. 0 = disable spawn
 	#Range: 0 ~ 1000
-	crowSpawnWeight = 10
+	crowSpawnWeight = 15
 	#Random roll chance to enable mob spawning. Higher number = lower chance of spawning
 	#Range: > 0
 	crowSpawnRolls = 0
@@ -382,7 +382,7 @@
 	dropbearSpawnRolls = 1
 	#Spawn Weight, added to a pool of other mobs for each biome. Higher number = higher chance of spawning. 0 = disable spawn
 	#Range: 0 ~ 1000
-	tasmanianDevilSpawnWeight = 10
+	tasmanianDevilSpawnWeight = 0
 	#Random roll chance to enable mob spawning. Higher number = lower chance of spawning
 	#Range: > 0
 	tasmanianDevilSpawnRolls = 0
@@ -634,7 +634,7 @@
 	murmurSpawnRolls = 1
 	#Spawn Weight, added to a pool of other mobs for each biome. Higher number = higher chance of spawning. 0 = disable spawn
 	#Range: 0 ~ 1000
-	skunkSpawnWeight = 7
+	skunkSpawnWeight = 0
 	#Random roll chance to enable mob spawning. Higher number = lower chance of spawning
 	#Range: > 0
 	skunkSpawnRolls = 0

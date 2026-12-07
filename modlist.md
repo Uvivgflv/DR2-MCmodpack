@@ -1,8 +1,18 @@
 # Modlist
 
-> Generated: 2026-08-28 20:36 · Total mods: 229
+> Generated: 2026-10-18 19:44 · Total mods: 229
 
 ## Changelog
+
+### 2026-10-18 19:44
+
+**Added:**
+- damagenumbers-1.4.0-forge.jar
+- fancymenu_forge_3.9.10_MC_1.20.1.jar
+
+**Removed:**
+- jei-1.20.1-forge-15.49.0.191.jar
+- ParCool-CompatibilityAddon-1.20.1-3.4.1.5-1.1.jar
 
 ### 2026-08-28 20:36
 
@@ -145,14 +155,6 @@
 - simplystacked-1.20-1.2.jar
 - World Stripper-1.20-3.3.0.jar
 
-### 2026-08-03 16:27
-
-**Added:**
-- ShoulderSurfing-Forge-1.20.1-5.0.7.jar
-
-**Removed:**
-- supplemental_patches-0.8.0-beta.jar
-
 ## Mods
 
 - aether-1.20.1-1.5.2-neoforge.jar
@@ -215,6 +217,7 @@
 - cupboard-1.20.1-4.0.jar
 - curios-forge-5.14.1+1.20.1.jar
 - dacxirons-1.5.4.jar
+- damagenumbers-1.4.0-forge.jar
 - Darker Depths-1.20.1-2.1.5.jar
 - darkermagic-1.3.1-1.20.1-ver.b.jar
 - Deep Dark Regrowth 1.2.6.1 - 1.20.1.jar
@@ -233,6 +236,7 @@
 - exposure-forge-1.20.1-1.9.21.jar
 - fallen_gems_affixes-1.20.1-2.1.5.jar
 - fallen_lib-1.4.6.jar
+- fancymenu_forge_3.9.10_MC_1.20.1.jar
 - FarmersDelight-1.20.1-1.3.3.jar
 - farmersrespite-1.20.1-2.1.2.jar
 - fastjei-1.4-all.jar
@@ -280,7 +284,6 @@
 - Jade-1.20.1-Forge-11.13.3.jar
 - Jadens-Nether-Expansion-2.3.5.jar
 - jei-1.20.1-forge-15.49.0.188.jar
-- jei-1.20.1-forge-15.49.0.191.jar
 - justlevelingfork-forge-1.20.1-1.2.8.jar
 - Kambrik-6.1.1+1.20.1-forge.jar
 - Kiwi-1.20.1-Forge-11.10.3.jar
@@ -317,7 +320,6 @@
 - OctoLib-FORGE-0.5.0.1+1.20.1.jar
 - oculus-mc1.20.1-1.8.0.jar
 - ParCool-1.20.1-4.0.0.0.jar
-- ParCool-CompatibilityAddon-1.20.1-3.4.1.5-1.1.jar
 - PassableFoliage-1.20.1-forge-8.2.1.jar
 - PassiveSkillTree-1.20.1-BETA-0.7.6e-all.jar
 - Patchouli-1.20.1-85-FORGE.jar

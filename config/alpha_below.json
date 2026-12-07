@@ -4,10 +4,10 @@
   "bedrockCeilingEnabled": true,
   "dayNightCycleEnabled": false,
   "2charEnabled": false,
-  "horrorMode": false,
+  "horrorMode": true,
   "horrorStructures": true,
   "falsePresence": false,
-  "silenceZones": true,
+  "silenceZones": false,
   "fpMinRevisitTicks": 900,
   "fpGlobalCooldownTicks": 1500,
   "fpPlayerCooldownTicks": 1800,
@@ -19,8 +19,8 @@
   "farLandsDistance": 12550821,
   "alphaVersionWatermark": false,
   "alphaGameplayMechanics": false,
-  "allowMobSpawning": false,
-  "allowEntityRoaming": false,
+  "allowMobSpawning": true,
+  "allowEntityRoaming": true,
   "voidTransitionMode": "whitelist",
   "voidTeleportWhitelist": [
     "minecraft:overworld"

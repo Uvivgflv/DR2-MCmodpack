@@ -2,9 +2,9 @@
   "biomes": [
     [
       {
-        "type": "BIOME_TAG",
+        "type": "REGISTRY_NAME",
         "negate": false,
-        "value": "minecraft:is_deep_ocean"
+        "value": "undergarden:ancient_sea"
       }
     ]
   ]

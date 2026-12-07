@@ -1,33 +1,68 @@
-//priority 0
+//priority 1
 
 const DRPBlockRegistries = (event) => {
     const MaterialBlocks = [
-        'unfired_coke_bricks'
+        'unfired_cocke_bricks'
     ]
+    global.DRP_BLOCKS.forEach((block, index) => {
+        const {name, tag, classify} = block;
+        if(!name || !tag || !classify) {
+            console.error('DRP REGISTER invalid block at '+ index);
+            return;
+        }
+        event.create(name)
+            .tag(`drp:block/${tag}`)
+            .tag(`drp:bloock_special/${classify}`)
+    });
 };
 
 const DRPItemRegistries = (event) => {
-    //mob drop
-    const DropItems = [
-        'test_drop_item'
-    ]
-    
-    DropItems.forEach(item => {
-        const trKey = `item.kubejs.${item}`;
-        event.create(item).translationKey(trKey);
+    global.DRP_DROP_ITEMS.forEach(drop => {
+        event.create(drop.name)
+            .translationKey(`item.kubejs.${drop.name}`)
+            .tag(drop.tag)
+            .tag(`drp:classify/${drop.classify}`);
     });
 
-    const MaterialItems = [
-        'glass_mix',
-        'flint_shard'
-    ]
-
+    const MaterialItems = ['glass_mix', 'flint_shard', 'mana_root', 'warped_root'];
     MaterialItems.forEach(item => {
-        const trKey = `item.kubejs.${item}`;
-        event.create(item).translationKey(trKey);
+        event.create(item).translationKey(`item.kubejs.${item}`);
     });
-
 };
+
+// const DRPItemRegistries = (event) => {
+//     //mob drop //!rewrite to [{name:name, tag:tag_pref, classify:undead, min:1, max:3}]
+//     // const DropItems_ = [
+//     //     {name: 'test_drop_item', tag: 'drp:debug_drop', classify: 'dev_'}, //debug item disabled by default
+//     //     {name: 'shatered_fabric', tag: 'drp:drops/skeletons', classify: 'common_'}
+//     // ]
+
+//     const DropItems = [
+//         'test_drop_item',
+//         'shatered_fabric',
+//         'undead_bone',
+//         'undead_bonemeal', //material but droped from entity
+//         'creeper_leather'
+//     ]
+    
+//     DropItems.forEach(item => {
+//         const trKey = `item.kubejs.${item}`;
+//         event.create(item).translationKey(trKey).tag('drp:droped_from_mobs_all');
+//     });
+
+//     const MaterialItems = [
+//         'glass_mix',
+//         'flint_shard',
+//         'mana_root',
+//         'warped_root'
+//     ]
+
+//     MaterialItems.forEach(item => {
+//         const trKey = `item.kubejs.${item}`;
+//         event.create(item).translationKey(trKey);
+//     });
+
+// };
 
 const DRPCuriosItemsRegistries = (event) => {
     /**

@@ -11,6 +11,13 @@
       {
         "type": "REGISTRY_NAME",
         "negate": false,
+        "value": "twilightforest:swamp"
+      }
+    ],
+    [
+      {
+        "type": "REGISTRY_NAME",
+        "negate": false,
         "value": "terralith:cave/underground_jungle"
       }
     ]

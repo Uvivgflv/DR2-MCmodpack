@@ -16,6 +16,13 @@
         "negate": false,
         "value": "minecraft:is_deep_ocean"
       }
+    ],
+    [
+      {
+        "type": "REGISTRY_NAME",
+        "negate": false,
+        "value": "undergarden:ancient_sea"
+      }
     ]
   ]
 }

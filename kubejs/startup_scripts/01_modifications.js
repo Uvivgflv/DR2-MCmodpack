@@ -6,7 +6,14 @@ const ItemModificationEvents = (event) => {
 
     BurnItems.forEach(element =>{
         event.modify(element, item =>{
-            item.burnTime = time
+            item.burnTime = time;
+            console.log(`DRP DEBUG: ${item}, ${time}`);
         });
     });
-}
+};
+
+const ItemModEvent = (event) => {
+    event.modify('gtceu:bithum_coal_gem', item =>{
+        item.burnTime = 1600;
+    })
+};

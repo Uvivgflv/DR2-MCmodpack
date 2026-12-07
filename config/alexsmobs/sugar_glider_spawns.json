@@ -18,7 +18,21 @@
       {
         "type": "REGISTRY_NAME",
         "negate": false,
-        "value": "terralith:white_cliffs"
+        "value": "twilightforest:firefly_forest"
+      }
+    ],
+    [
+      {
+        "type": "REGISTRY_NAME",
+        "negate": false,
+        "value": "twilightforest:dense_forest"
+      }
+    ],
+    [
+      {
+        "type": "REGISTRY_NAME",
+        "negate": false,
+        "value": "twilightforest:forest"
       }
     ]
   ]

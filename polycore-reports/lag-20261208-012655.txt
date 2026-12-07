@@ -1,0 +1,68 @@
+Polycore lag analysis - 2026-12-08 01:26 (automatic, the server was lagging)
+30 s, 565 ticks, 1539 entities and block entities measured. Worst tick 170.5 ms.
+RESULT: 38.8 ms per tick (18.8 TPS). Main cause: Entities (25.1 ms). Top source: undergarden:nargoyle at undergarden:undergarden -5232 24 1911 (0.29 ms)
+
+=== Where the tick time goes (average ms per tick; 50 ms = 20 TPS)
+  Entities                          25.08 ms
+  Mob spawning & random ticks        6.53 ms
+  Network & chunk sending            2.97 ms
+  Chunk loading & saving             2.01 ms
+  Other mods & vanilla               1.13 ms
+  Redstone & scheduled ticks         0.57 ms
+  Block entities                     0.52 ms
+  Datapack functions                 0.02 ms
+  Polycore tasks                     0.01 ms
+  Autosave                           0.00 ms
+
+=== Costliest sources
+   1.   0.291 ms  entity        undergarden:nargoyle
+    at undergarden:undergarden -5232 24 1911
+   2.   0.272 ms  entity        undergarden:mog
+    at undergarden:undergarden -5254 65 1954
+   3.   0.266 ms  entity        undergarden:gloomper
+    at undergarden:undergarden -5283 69 1965
+   4.   0.265 ms  entity        undergarden:rotbeast
+    at undergarden:undergarden -5243 29 1981
+   5.   0.261 ms  entity        undergarden:rotbeast
+    at undergarden:undergarden -5315 48 1931
+   6.   0.250 ms  entity        alexsmobs:raccoon
+    at overworld -33 68 85
+   7.   0.241 ms  entity        undergarden:rotling
+    at undergarden:undergarden -5234 37 1975
+   8.   0.239 ms  entity        undergarden:gloomper
+    at undergarden:undergarden -5285 68 1964
+   9.   0.239 ms  entity        undergarden:stoneborn
+    at undergarden:undergarden -5246 39 1934
+  10.   0.238 ms  entity        undergarden:rotwalker
+    at undergarden:undergarden -5251 51 1874
+
+=== By type
+    2.620 ms     21 x undergarden:rotwalker (entity)
+    1.987 ms     38 x undergarden:gwibling (entity)
+    1.919 ms     18 x undergarden:stoneborn (entity)
+    1.906 ms     16 x undergarden:rotling (entity)
+    1.549 ms      9 x undergarden:scintling (entity)
+    1.444 ms     10 x minecraft:cow (entity)
+    1.353 ms     10 x minecraft:pig (entity)
+    1.162 ms      8 x undergarden:nargoyle (entity)
+    1.004 ms      5 x undergarden:gloomper (entity)
+    0.989 ms     36 x minecraft:item (entity)
+
+=== By mod
+   15.064 ms  undergarden
+    6.371 ms  minecraft
+    1.501 ms  alexsmobs
+    0.549 ms  the_deep_void
+    0.446 ms  artifacts
+    0.097 ms  aquaculture
+    0.006 ms  apotheosis
+    0.004 ms  quark
+
+=== Busiest chunks
+    0.692 ms  overworld chunk -11, 6 (blocks -168, 104): 5 entities, 0 block entities
+    0.554 ms  undergarden:undergarden chunk -327, 119 (blocks -5224, 1912): 3 entities, 10 block entities
+    0.519 ms  undergarden:undergarden chunk -335, 121 (blocks -5352, 1944): 9 entities, 3 block entities
+    0.507 ms  undergarden:undergarden chunk -328, 123 (blocks -5240, 1976): 2 entities, 1 block entities
+    0.506 ms  undergarden:undergarden chunk -331, 122 (blocks -5288, 1960): 2 entities, 7 block entities
+
+Times are averages per tick over the analysis. Entities include their passengers.

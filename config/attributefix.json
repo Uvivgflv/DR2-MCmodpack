@@ -165,17 +165,6 @@
         "value": 1024
       }
     },
-    "gtbcs_geomancy_plus:geo_spell_power": {
-      "enabled": false,
-      "min": {
-        "default": -100,
-        "value": -100
-      },
-      "max": {
-        "default": 100,
-        "value": 100
-      }
-    },
     "minecraft:air_drag_modifier": {
       "enabled": true,
       "min": {
@@ -185,6 +174,17 @@
       "max": {
         "default": 2048,
         "value": 2048
+      }
+    },
+    "gtbcs_geomancy_plus:geo_spell_power": {
+      "enabled": false,
+      "min": {
+        "default": -100,
+        "value": -100
+      },
+      "max": {
+        "default": 100,
+        "value": 100
       }
     },
     "forge:entity_reach": {

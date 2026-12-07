@@ -18,35 +18,7 @@
       {
         "type": "REGISTRY_NAME",
         "negate": false,
-        "value": "terralith:cave/frostfire_caves"
-      }
-    ],
-    [
-      {
-        "type": "REGISTRY_NAME",
-        "negate": false,
-        "value": "terralith:frozen_cliffs"
-      }
-    ],
-    [
-      {
-        "type": "REGISTRY_NAME",
-        "negate": false,
-        "value": "terralith:glacial_chasm"
-      }
-    ],
-    [
-      {
-        "type": "REGISTRY_NAME",
-        "negate": false,
-        "value": "terralith:snowy_badlands"
-      }
-    ],
-    [
-      {
-        "type": "REGISTRY_NAME",
-        "negate": false,
-        "value": "terralith:gravel_desert"
+        "value": "twilightforest:snowy_forest"
       }
     ]
   ]

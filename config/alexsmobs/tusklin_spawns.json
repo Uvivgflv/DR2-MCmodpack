@@ -28,21 +28,7 @@
       {
         "type": "REGISTRY_NAME",
         "negate": false,
-        "value": "terralith:snowy_badlands"
-      }
-    ],
-    [
-      {
-        "type": "REGISTRY_NAME",
-        "negate": false,
-        "value": "terralith:gravel_desert"
-      }
-    ],
-    [
-      {
-        "type": "REGISTRY_NAME",
-        "negate": false,
-        "value": "biomesoplenty:snowblossom_grove"
+        "value": "twilightforest:snowy_forest"
       }
     ]
   ]

@@ -138,6 +138,29 @@ const GTOreVeinsOverworldRegistriesEvent = (event) => {
           .layer((l) => l.weight(1).mat(GTMaterials.Mica).size(2, 2)))
     });
   });
+
+  event.add("drp:ow_deep_cassetirite", (vein) => {
+
+    vein.weight(32);
+    vein.clusterSize(32);
+    vein.density(0.9);
+    vein.discardChanceOnAirExposure(1.0);
+
+    vein.layer("overworld");
+
+    vein.heightRangeUniform(12, 65);
+
+    vein.veinedVeinGenerator(generator => generator
+    .oreBlock(GTMaterials.Cassiterite, 4)
+    .rareBlock(GTMaterials.Stibnite, 1)
+    .rareBlockChance(0.15)
+    .veininessThreshold(0.1)
+    .maxRichnessThreshold(0.3)
+    .minRichness(0.3)
+    .maxRichness(0.5)
+    .edgeRoundoffBegin(10)
+    .maxEdgeRoundoff(0.2));
+  })
   /**
    * cassetirite sand spawn in deserts on surface in sand
    * 
@@ -292,6 +315,8 @@ const GTOreVeinsAlphaRegistriesEvent = (event) => {
     .maxYLevel(-30)
     )
   });
+
+  //zinc 
     //coal [x]
 
     //null (материал для Create продвинутой механики и склада) [x]
@@ -444,9 +469,9 @@ const GTOreVeinsTwilightRegistriesEvent = (event) => {
 
     //coal [x] just a fuel
 
-    //cobalt [x] semi-tech and magic metal
+    //!cobalt [x] semi-tech and magic metal
 
-    //nickel [x] tech metal
+    //!nickel [x] tech metal
 
     //soul shards [x] weapon material
 
@@ -464,4 +489,36 @@ const GTOreVeinsTwilightRegistriesEvent = (event) => {
     //cthonic gold [x] common material for magic items 
 
     //exp [x]
+};
+
+const GTOreVeinsUndergardenRegistriesEvent = (event) => {
+  // basic undergarden ores
+  // lead
+  // мышьяк
+  // phosphor
+  // salt
+  // lithium
+  // toxic
+  // sulfutat (Fe4SO3)
+  // copper sulfat (CuSO4)
+  //nickel
+
+};
+
+const GTOreVeinsNetherRegistriesEvent = (event) => {
+  //blazing amber (way better fuel 4xcocke_coal)
+  //nether quartz
+  //sertus quartz
+  //quartzite
+  //gildite (FeAu)
+  //goldinit (Ag2Au)
+  //sulfur 
+  //solid dioxide (CO2 (when carried without thermal cloak inflict frosbite))
+  //!cobalt
+};
+
+const GTOreVeinsMidnightRegistriesEvent = (event) => {
+  //tenebrium
+  //titanium
+  
 };

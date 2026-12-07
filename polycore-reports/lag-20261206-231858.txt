@@ -1,0 +1,66 @@
+Polycore lag analysis - 2026-12-06 23:18
+30 s, 601 ticks, 325 entities and block entities measured. Worst tick 77.0 ms.
+RESULT: 14.9 ms per tick (20.0 TPS). Main cause: Entities (6.8 ms). Top source: minecraft:sheep at overworld -18 68 -7 (0.25 ms)
+
+=== Where the tick time goes (average ms per tick; 50 ms = 20 TPS)
+  Entities                           6.85 ms
+  Mob spawning & random ticks        4.01 ms
+  Chunk loading & saving             2.01 ms
+  Network & chunk sending            0.97 ms
+  Redstone & scheduled ticks         0.37 ms
+  Other mods & vanilla               0.36 ms
+  Block entities                     0.29 ms
+  Datapack functions                 0.01 ms
+  Polycore tasks                     0.00 ms
+  Autosave                           0.00 ms
+
+=== Costliest sources
+   1.   0.252 ms  entity        minecraft:sheep
+    at overworld -18 68 -7
+   2.   0.192 ms  entity        minecraft:goat
+    at overworld -800 104 -49
+   3.   0.161 ms  entity        minecraft:goat
+    at overworld -813 104 -44
+   4.   0.161 ms  entity        minecraft:goat
+    at overworld -813 105 -44
+   5.   0.111 ms  entity        minecraft:sheep
+    at overworld -15 68 -4
+   6.   0.104 ms  entity        minecraft:glow_squid
+    at overworld -728 7 -81
+   7.   0.091 ms  entity        minecraft:bee
+    at overworld -124 66 56
+   8.   0.090 ms  entity        deep_dark_regrowth:vault_chest
+    at overworld -858 -28 -94
+   9.   0.089 ms  entity        minecraft:donkey
+    at overworld -820 94 -115
+  10.   0.089 ms  entity        minecraft:bat
+    at overworld -720 16 -64
+
+=== By type
+    1.312 ms     16 x minecraft:sheep (entity)
+    1.178 ms     17 x minecraft:cow (entity)
+    0.704 ms     16 x minecraft:bat (entity)
+    0.589 ms     12 x minecraft:glow_squid (entity)
+    0.576 ms      8 x minecraft:chicken (entity)
+    0.514 ms      3 x minecraft:goat (entity)
+    0.466 ms      8 x artifacts:mimic (entity)
+    0.292 ms     18 x minecraft:item (entity)
+    0.246 ms      3 x deep_dark_regrowth:vault_chest (entity)
+    0.237 ms      3 x minecraft:pig (entity)
+
+=== By mod
+    5.987 ms  minecraft
+    0.466 ms  artifacts
+    0.246 ms  deep_dark_regrowth
+    0.042 ms  lootr
+    0.016 ms  apotheosis
+    0.011 ms  quark
+
+=== Busiest chunks
+    0.360 ms  overworld chunk -8, 3 (blocks -120, 56): 5 entities, 1 block entities
+    0.324 ms  overworld chunk -2, -1 (blocks -24, -8): 2 entities, 0 block entities
+    0.322 ms  overworld chunk -51, -3 (blocks -808, -40): 2 entities, 1 block entities
+    0.299 ms  overworld chunk -2, -2 (blocks -24, -24): 4 entities, 0 block entities
+    0.286 ms  overworld chunk -3, 5 (blocks -40, 88): 5 entities, 2 block entities
+
+Times are averages per tick over the analysis. Entities include their passengers.
