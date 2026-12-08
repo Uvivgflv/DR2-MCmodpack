@@ -1,1 +1,52 @@
-[]
+[
+    {
+        "mob": "twilightforest:raven",
+        "when": "onjoin",
+        "result": "deny"
+    },
+    {
+        "mob": "born_in_chaos_v1:nightmare_stalker",
+        "dimension": "minecraft:overworld",
+        "result": "deny"
+    },
+    {
+        "mob": "born_in_chaos_v1:dark_vortex",
+        "dimension": "minecraft:overworld",
+        "result": "deny"
+    },
+    {
+        "mob": "alexsmobs:murmur",
+        "dimension": "minecraft:overworld",
+        "result": "deny"
+    },
+    {
+        "mob": "alexsmobs:centipede_head",
+        "dimension": "minecraft:overworld",
+        "result": "deny"
+    },
+    {
+        "mob": "born_in_chaos_v1:restless_spirit",
+        "dimension": "minecraft:overworld",
+        "result": "deny"
+    },
+    {
+        "mob": "graveyard:skeleton_creeper",
+        "dimension": "minecraft:overworld",
+        "result": "deny"
+    },
+    {
+        "mob": "graveyard:corrupted_pillager",
+        "dimension": "minecraft:overworld",
+        "result": "deny"
+    },
+    {
+        "mob": "graveyard:corrupted_vindicator",
+        "dimension": "minecraft:overworld",
+        "result": "deny"
+    },
+    {
+        "mob": "graveyard:acolyte",
+        "dimension": "minecraft:overworld",
+        "result": "deny"
+    }
+]

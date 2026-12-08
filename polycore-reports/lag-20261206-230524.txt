@@ -1,0 +1,30 @@
+Polycore lag analysis - 2026-12-06 23:05
+30 s, 601 ticks, 1 entities and block entities measured. Worst tick 8.5 ms.
+RESULT: 6.6 ms per tick (20.0 TPS). Main cause: Mob spawning & random ticks (4.4 ms). Top source: minecraft:player at alpha_below:alpha_world 586 68 -605 (0.04 ms)
+
+=== Where the tick time goes (average ms per tick; 50 ms = 20 TPS)
+  Mob spawning & random ticks        4.42 ms
+  Network & chunk sending            0.91 ms
+  Chunk loading & saving             0.83 ms
+  Other mods & vanilla               0.27 ms
+  Redstone & scheduled ticks         0.13 ms
+  Entities                           0.05 ms
+  Polycore tasks                     0.00 ms
+  Datapack functions                 0.00 ms
+  Block entities                     0.00 ms
+  Autosave                           0.00 ms
+
+=== Costliest sources
+   1.   0.044 ms  entity        minecraft:player
+    at alpha_below:alpha_world 586 68 -605
+
+=== By type
+    0.044 ms      1 x minecraft:player (entity)
+
+=== By mod
+    0.044 ms  minecraft
+
+=== Busiest chunks
+    0.044 ms  alpha_below:alpha_world chunk 36, -38 (blocks 584, -600): 1 entities, 0 block entities
+
+Times are averages per tick over the analysis. Entities include their passengers.
