@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "drp:crystal_depths"
+  ],
+  "features": [
+    "drp:glowshroom_deep_darkslate"
+  ],
+  "step": "underground_ores"
+}
