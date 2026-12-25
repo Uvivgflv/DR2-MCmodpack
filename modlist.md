@@ -1,8 +1,48 @@
 # Modlist
 
-> Generated: 2026-10-18 19:44 · Total mods: 229
+> Generated: 2026-12-14 22:05 · Total mods: 237
 
 ## Changelog
+
+### 2026-12-14 22:05
+
+**Removed:**
+- featurify-forge-2.0.6+mc1.20.1.jar
+
+### 2026-12-11 13:46
+
+**Added:**
+- alex-mobs-tweaks-omni-1.3.8.jar
+- borninchaosoptimizer-1.20.1-forge-1.4.3.jar
+- canary-mc1.20.1-0.3.3.jar
+- coroutil-forge-1.20.1-1.3.7.jar
+- emf_compat_core_forge_1.20.1_2.3.2.jar
+- entity_model_features-3.3.12-1.20.1-forge.jar
+- entity_texture_features-7.2.6-1.20.1-forge.jar
+- fastchunkgen-0.48-all.jar
+- hapi-forge-1.20.1-1.2.1.jar
+- hybrid_aquatic-forge-1.20.1-1.7.5.jar
+- hybrid_delights-forge-1.20.1-1.3.3.jar
+- kubejsadditions-forge-4.3.4.jar
+- mixintracereforged-forge-1.0.0-1.20.1.jar
+- mobplayeranimator-forge-1.20.1-1.3.3-all.jar
+- mobtimizations-forge-1.20.1-1.0.0.jar
+- neruina-3.3.5+1.20.1-forge.jar
+- noisiumed-forge-3.0.6+mc1.20-1.20.1.jar
+- peacefulsurface-1.20.1-v2b.jar
+- touch_n_motion_forge_1.20.1_1.0.4.jar
+
+**Removed:**
+- alexscaves-2.0.2.jar
+- Aquaculture-1.20.1-2.5.7.jar
+- Dimensions-of-Alex's-Caves-1.20.1-1.0.4.jar
+- gtbcs_geomancy_plus-2.0.0-1.20.1.jar
+- huge-structure-blocks-forge-1.1.10.jar
+- immersive_weathering-1.20.1-2.0.5-forge.jar
+- immersive-weathering-tweaks-forge-1.1.0.jar
+- mowziesmobs-1.8.2.jar
+- oceanicrealms-1.0.7-last-laster-ver.jar
+- zfastnoise-1.0.13+1.20+forge.jar
 
 ### 2026-10-18 19:44
 
@@ -126,39 +166,10 @@
 - twilight_spellbooks-1.2.0.jar
 - undergardendelight-2.0.3-forge-1.20.1.jar
 
-### 2026-08-11 17:49
-
-**Added:**
-- bucketlib-1.20.1-2.3.8.0.jar
-- ceramicbucket-1.20.1-4.1.1.0.jar
-- chalk-1.20.1-1.6.7.jar
-- copycats-3.0.7+mc.1.20.1-forge.jar
-- create_central_kitchen-1.20.1-for-create-6.0.8-1.5.0.jar
-- create_hypertube-0.6.0-FORGE.jar
-- createbetterfps-1.20.1-1.1.2.jar
-- createbigcannons-5.11.4-mc.1.20.1-forge.jar
-- huge-structure-blocks-forge-1.1.10.jar
-- Kambrik-6.1.1+1.20.1-forge.jar
-- probejs-6.0.1-forge.jar
-- ritchiesprojectilelib-2.1.1-mc.1.20.1-forge.jar
-- Steam_Rails-1.7.2+forge-mc1.20.1.jar
-- TinkerBetterCombat 0.14.jar
-
-**Removed:**
-- jeioptimizer-1.20.1-1.0.4.jar
-
-### 2026-08-05 20:29
-
-**Added:**
-- Botania-1.20.1-454-FORGE.jar
-- Bountiful-6.0.4+1.20.1-forge.jar
-- simplystacked-1.20-1.2.jar
-- World Stripper-1.20-3.3.0.jar
-
 ## Mods
 
 - aether-1.20.1-1.5.2-neoforge.jar
-- alexscaves-2.0.2.jar
+- alex-mobs-tweaks-omni-1.3.8.jar
 - alexsdelight-1.5.jar
 - alexsmobs-1.22.9.jar
 - alphabelow-1.0.3-forge.jar
@@ -170,7 +181,6 @@
 - ApothicCombat-1.20.1-1.1.0.jar
 - ApothicCurios-1.20.1-1.0.3e.jar
 - appliedenergistics2-forge-15.4.10.jar
-- Aquaculture-1.20.1-2.5.7.jar
 - architectury-9.2.14-forge.jar
 - artifacts-forge-9.5.19.jar
 - AscendTiers 1.20.1-1.1.4.jar
@@ -190,10 +200,12 @@
 - biomespawnpoint-1.20.1-2.4.jar
 - blueprint-1.20.1-7.1.4.jar
 - born_in_chaos_[Forge]1.20.1_1.7.5.jar
+- borninchaosoptimizer-1.20.1-forge-1.4.3.jar
 - Botania-1.20.1-455-FORGE.jar
 - Bountiful-6.0.4+1.20.1-forge.jar
 - bucketlib-1.20.1-2.3.8.0.jar
 - caelus-forge-3.2.0+1.20.1.jar
+- canary-mc1.20.1-0.3.3.jar
 - cataclysm_compat_1.20.1-1.0.2.jar
 - ceramicbucket-1.20.1-4.1.1.0.jar
 - chalk-1.20.1-1.6.7.jar
@@ -205,6 +217,7 @@
 - collective-1.20.1-8.39.jar
 - Controlling-forge-1.20.1-12.0.2.jar
 - copycats-3.0.8+mc.1.20.1-forge.jar
+- coroutil-forge-1.20.1-1.3.7.jar
 - cratedelight-26.07.01-1.20-forge.jar
 - create_central_kitchen-1.20.1-for-create-6.0.8-1.5.0.jar
 - create_hypertube-0.6.0-FORGE.jar
@@ -222,15 +235,17 @@
 - darkermagic-1.3.1-1.20.1-ver.b.jar
 - Deep Dark Regrowth 1.2.6.1 - 1.20.1.jar
 - deeperdarker-forge-1.20.1-1.3.3.jar
-- Dimensions-of-Alex's-Caves-1.20.1-1.0.4.jar
 - Dungeon Crawl-1.20.1-2.3.15.jar
 - dungeons_and_combat-1.2.4-forge-1.20.1.jar
 - ElysiumAPI-1.20.1-1.1.3.jar
 - embeddium-0.3.31+mc1.20.1.jar
+- emf_compat_core_forge_1.20.1_2.3.2.jar
 - endermanoverhaul-forge-1.20.1-1.0.4.jar
 - endrem_forge-5.3.3-R-1.20.1.jar
 - enigmaticaddons-1.2.6.jar
 - EnigmaticLegacy-2.30.1.jar
+- entity_model_features-3.3.12-1.20.1-forge.jar
+- entity_texture_features-7.2.6-1.20.1-forge.jar
 - entityculling-forge-1.10.5-mc1.20.1.jar
 - EuphoriaPatcher-1.9.3-r5.8.1-forge.jar
 - exposure-forge-1.20.1-1.9.21.jar
@@ -239,8 +254,8 @@
 - fancymenu_forge_3.9.10_MC_1.20.1.jar
 - FarmersDelight-1.20.1-1.3.3.jar
 - farmersrespite-1.20.1-2.1.2.jar
+- fastchunkgen-0.48-all.jar
 - fastjei-1.4-all.jar
-- featurify-forge-2.0.6+mc1.20.1.jar
 - ferritecore-6.0.1-forge.jar
 - forge-dungeonsdelight-1.20.1-1.3.0.jar
 - forge-runiclib-1.20.1-4.3.11.jar
@@ -255,20 +270,19 @@
 - GeophilicBackported-v1.3.3 1.20.1.jar
 - GlitchCore-forge-1.20.1-0.0.1.1.jar
 - GregTech-Construct-3.11.2.183.jar
-- gtbcs_geomancy_plus-2.0.0-1.20.1.jar
 - gtbcs_spell_lib-2.0.0-1.20.1.jar
 - gtceu-1.20.1-7.5.3.jar
 - guideme-20.1.15.jar
+- hapi-forge-1.20.1-1.2.1.jar
 - Highlighter-1.20.1-forge-1.1.9.jar
 - HopoBetterMineshaft-[1.20.1-1.20.4]-1.2.2d.jar
 - HopoBetterRuinedPortals-[1.20-1.20.2]-1.3.7c.jar
 - HopoBetterUnderwaterRuins-[1.20.1-1.20.4]-1.1.5b.jar
-- huge-structure-blocks-forge-1.1.10.jar
+- hybrid_aquatic-forge-1.20.1-1.7.5.jar
+- hybrid_delights-forge-1.20.1-1.3.3.jar
 - Iceberg-1.20.1-forge-1.1.25.jar
 - idas_forge-1.13.0+1.20.1.jar
 - ImmediatelyFast-Forge-1.5.5+1.20.4.jar
-- immersive_weathering-1.20.1-2.0.5-forge.jar
-- immersive-weathering-tweaks-forge-1.1.0.jar
 - incontrol-1.20-9.4.7.jar
 - integrated_api-forge-1.20.1-1.8.0.jar
 - integrated_stronghold-1.1.2+1.20.1-forge.jar
@@ -292,6 +306,7 @@
 - kubejs_curios_forge_1.20.1-1.0.4.jar
 - kubejs-create-forge-2001.3.0-build.8.jar
 - kubejs-forge-2001.6.5-build.26.jar
+- kubejsadditions-forge-4.3.4.jar
 - kubejsdelight-1.20.1-1.1.5.jar
 - L_Enders_Cataclysm-3.31.jar
 - legendary_farming-1.20.1-1.7.0.jar
@@ -310,13 +325,16 @@
 - map_atlases-1.20-6.0.20.jar
 - melody_forge_1.0.3_MC_1.20.1-1.20.4.jar
 - midnight-1.20.1-0.6.7.jar
+- mixintracereforged-forge-1.0.0-1.20.1.jar
+- mobplayeranimator-forge-1.20.1-1.3.3-all.jar
+- mobtimizations-forge-1.20.1-1.0.0.jar
 - modernfix-forge-5.27.77+mc1.20.1.jar
 - moonlight-1.20-2.16.34-forge.jar
 - MouseTweaks-forge-mc1.20.1-2.25.1.jar
-- mowziesmobs-1.8.2.jar
+- neruina-3.3.5+1.20.1-forge.jar
 - netherportalnerf-1.0.3.jar
+- noisiumed-forge-3.0.6+mc1.20-1.20.1.jar
 - Not Enough Recipe Book-FORGE-0.4.1+1.20.1.jar
-- oceanicrealms-1.0.7-last-laster-ver.jar
 - OctoLib-FORGE-0.5.0.1+1.20.1.jar
 - oculus-mc1.20.1-1.8.0.jar
 - ParCool-1.20.1-4.0.0.0.jar
@@ -324,6 +342,7 @@
 - PassiveSkillTree-1.20.1-BETA-0.7.6e-all.jar
 - Patchouli-1.20.1-85-FORGE.jar
 - Paxi-1.20-Forge-4.0.jar
+- peacefulsurface-1.20.1-v2b.jar
 - Placebo-1.20.1-8.6.3.jar
 - Platform-forge-1.20.1-1.3.4.jar
 - player-animation-lib-forge-1.0.2-rc1+1.20.jar
@@ -368,6 +387,7 @@
 - TinkerBetterCombat 0.14.jar
 - tlc_forge-1.0.3-R-1.20.X.jar
 - tleveling-1.1.1-1.20.1.jar
+- touch_n_motion_forge_1.20.1_1.0.4.jar
 - TreeChop-1.20.1-forge-0.19.0-fixed.jar
 - twilight_spellbooks-1.2.0.jar
 - twilightdelight-2.2.2.jar
@@ -385,4 +405,3 @@
 - YungsApi-1.20-Forge-4.0.6.jar
 - YungsCaveBiomes-1.20.1-Forge-2.0.5.jar
 - Zeta-1.0-31.jar
-- zfastnoise-1.0.13+1.20+forge.jar

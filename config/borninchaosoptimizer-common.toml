@@ -1,0 +1,136 @@
+
+#通用修复与服务端性能优化设置 / General bug fixes and server performance optimizations
+[general]
+	#总开关：启用生于混沌服务端修复与性能优化 / Master switch: enable Born in Chaos server bug fixes and optimizations
+	enableGlobalFixes = true
+	#修复延时任务队列 O(N*M) 删除、<=0 永久泄漏与单人切档跨世界残留问题 / Fix workQueue O(N*M) removal, <=0 leak, and cross-world leftover tasks
+	optimizeWorkQueue = true
+	#优化 EntityAnimationFactory 83 次 instanceof 全服扫描与 ItemAnimationFactory 每 tick 深拷贝物品 NBT / Optimize EntityAnimationFactory 83x instanceof scan and ItemAnimationFactory per-tick ItemStack.copy()
+	optimizeAnimationFactories = true
+	#修复门骑士、碎骨骷髅、荆棘蟹使用原版计分板存储临时状态导致 scoreboard.dat 永久膨胀与进服大包问题 / Fix entity UUID leak into vanilla Scoreboard (scoreboard.dat bloat)
+	fixScoreboardEntityLeak = true
+	#修复节日生成事件在区块重载时覆盖僵尸/骷髅已拾取装备的 Bug，并缓存系统日期消除高频 Calendar 分配 / Fix seasonal spawn overwriting picked-up gear on chunk reload and cache Calendar lookups
+	fixSeasonalEvents = true
+	#修复克朗普斯双端随机删物品与 41 格冗余拷贝、窃命者双倍真身复制、反伤递归崩溃及破盾双端不同步问题 / Fix Krampus client ghost item loss, Lifestealer boss duplication, retaliation recursion, and shield durability desync
+	fixGlobalCombatEvents = true
+
+#实体 AI、寻路与状态修复设置 / Entity AI, pathfinding, and state fixes
+[entities]
+	#修复母蜘蛛 DATA_FLAGS_ID 误注册到幼年蜘蛛类导致的跨端网络解码崩溃 Bug / Fix MotherSpiderEntity registering SynchedEntityData onto BabySpiderEntity.class
+	fixMotherSpiderSynchedData = true
+	#修复不息之灵与南瓜先生自定义冲刺 Goal 在奇数 tick 目标死亡/清空时抛出 Ticking entity 空指针崩溃 / Fix NullPointerException in RestlessSpiritEntity and MrPumpkinEntity custom charge Goals
+	fixGoalTargetNpe = true
+	#优化超远距离索敌生物（如猩红追猎者 150 格三维寻路、梦魇潜行者 80 格寻路）的分段寻路预算及飞行生物地下实心方块无效巡逻 / Optimize long-range 3D/ground pathfinding and prevent flying mobs from strolling into solid underground blocks
+	optimizeEntityPathfinding = true
+	#三维飞行寻路单次 A* 最大访问体素节点数上限（原模组猩红追猎者高达 2400） / Max visited A* nodes per 3D flying path calculation
+	#Range: 64 ~ 2400
+	maxFlyingVisitedNodes = 256
+	#超远距离地面寻路单次 A* 最大访问节点数上限（原模组梦魇潜行者高达 1280） / Max visited A* nodes per long-range ground path calculation
+	#Range: 64 ~ 1600
+	maxGroundVisitedNodes = 384
+	#单次局部寻路窗口最大分段距离（保持原索敌感知距离不变，远距离自动按此步长分段推进，大幅减少 PathNavigationRegion 区块抓取范围） / Max local pathfinding segment range in blocks
+	#Range: 16 ~ 128
+	maxPathSegmentRange = 32
+	#跳过全部 83 个固定恒等体型（scale 1.0）生物每 tick 双端无条件调用的 refreshDimensions() / Skip per-tick refreshDimensions() on constant-size entities
+	skipRedundantRefreshDimensions = true
+	#修复母蜘蛛、梦魇潜行者等生物在免疫伤害与无敌帧判定前误触发受击召唤/叠怒气的问题 / Fix entities triggering on-hurt summons/rage on immunized damage or client side
+	fixEntityHurtOrder = true
+	#修复全部 14 种法杖/炸弹投射物可被触碰刷物品及修改静态单例 PROJECTILE_ITEM 导致后续弹体隐形的 Bug
+	fixProjectilePickupDupe = true
+	#优化全部 13 个远程攻击内部类 RangedAttackGoal：增加目标判空防崩与动态寻路重算冷却，消除每 tick 重跑完整 A* 的开销
+	optimizeRangedAttackGoals = true
+	#限制虫群宿主、母蜘蛛、唤骨者、灵魂向导、亡灵召唤等高频衍生召唤在局部区域内的同类实体数量上限，防止无限堆怪卡服
+	capMinionAndSwarmSpawning = true
+	#高频衍生召唤在检测半径内允许存在的同类实体最大数量上限（默认 24，不影响正常战斗）
+	#Range: 4 ~ 128
+	maxNearbySummonedMinions = 24
+	#高频衍生召唤同类实体密度统计半径（格）
+	#Range: 8 ~ 64
+	minionCapRadius = 24
+	#修复野生刺壳蟹自然刷新却永久不消失导致长期占满 CREATURE（10 只）动物上限的缺陷；被玩家喂食、繁殖、命名或拴绳的刺壳蟹仍永久保留
+	allowWildThornshellCrabDespawn = true
+	#修复腐尸鱼/暴食鱼在和平模式下绕过敌对怪拦截反复刷出销毁等自定义刷怪条件缺陷
+	fixSpawnConditions = true
+	#将焦木去皮、焦木板雕削、持斧破盾与黑泥岩起挖中的硬编码 AxeItem/PickaxeItem 改为原版标准工具标签与 ToolActions 判定
+	fixHardcodedToolChecks = true
+	#以 HIGH 事件优先级处理暗影守护与死亡图腾免死逻辑以兼容倒地复活模组，并修复掉虚空与 /kill 误消耗图腾、创造模式误耗及主副手力量等级不一致缺陷
+	fixDeathProtectionEvents = true
+	#修复梦魇潜行者与传教士入侵警告在服务端提前硬转字符串导致专用服务端输出原始翻译键及无法按客户端语言显示的问题
+	fixWarningMessageLocalization = true
+
+#药水效果与状态过程修复优化设置
+[potions]
+	#修复诅咒印记、亡灵召唤、暗影溅射在活跃期间续期/升级时误触发 removeAttributeModifiers 提前召唤猩红追猎者或亡灵的严重 Bug
+	fixPotionRefreshPrematureExpiry = true
+	#修复不死图腾净化、牛奶或指令提前清除诅咒印记与亡灵召唤时反而立刻触发惩罚刷怪的缺陷
+	fixPrematureCureExpiry = true
+	#优化腐臭气味（Rotten Smell）：仅服务端权威执行、限制附近尸蝇/尸鱼繁殖密度上限并节流环境苍蝇粒子发包 / Optimize Rotten Smell summon cap, particle rate, and server-only state
+	optimizeRottenSmellEffect = true
+	#腐臭气味环境粒子（FLI）服务端发包间隔 tick（原模组为 1，即每只怪每秒发包 20 次） / Server particle packet interval in ticks for Rotten Smell
+	#Range: 1 ~ 40
+	rottenSmellParticleInterval = 4
+	#腐臭气味在周围 16 格内允许继续孵化尸蝇/尸鱼的最大同类数量上限（设为 0 表示不限制；原模组无上限会导致实体破百帧率暴跌） / Max nearby Corpse Flies or Corpse Fish within 16 blocks before pausing Rotten Smell spawns
+	#Range: 0 ~ 128
+	maxNearbyRottenSmellSummons = 12
+	#替换失物寻找药水每 tick 执行的完整 Brigadier 命令解析与全物品 NBT 重序列化，改用原生 Java 地面掉落物扫描 / Replace Lost Items per-tick performPrefixedCommand NBT merge with native ItemEntity scan
+	optimizeLostItemsEffect = true
+	#失物寻找药水扫描周围地面掉落物并标记发光的间隔 tick / Scan interval in ticks for Lost Items glowing effect
+	#Range: 1 ~ 40
+	lostItemsScanInterval = 5
+	#修复蝇蛆症每 tick 双端无条件 removeEffect 刷爆事件总线的问题，并限制附近腐蛆孵化密度上限 / Optimize Myiasis per-tick removeEffect spam and cap nearby Maggot spawns
+	optimizeMyiasisEffect = true
+	#蝇蛆症在周围 16 格内允许孵化腐蛆的最大同类数量上限（设为 0 表示不限制） / Max nearby Maggots within 16 blocks for Myiasis
+	#Range: 0 ~ 128
+	maxNearbyMyiasisMaggots = 16
+	#修复暴风雪客户端幽灵霜冰方块、恐惧威压/暗影溅射/震荡打击/活体炸弹/地狱火等双端不同步状态篡改、冗余流式排序与无条件 removeEffect 事件风暴
+	optimizePotionAuraAndStateTicks = true
+	#对尸蝇、腐尸鱼、暴食鱼、子药水维持及穿戴护甲手持武器的每 tick 短时药水刷新做平滑余量节流，不断档削减 80%+ 药水发包风暴
+	optimizeSubEffectRefreshes = true
+
+#过程逻辑修复与高频扫描优化设置
+[procedures]
+	#修复黑泥岩挖掘、暗金属矿脉、腐化土壤、南瓜手枪与魔箭法杖过程引用客户端 Minecraft 类引发的专用服务端崩溃风险及双端重复扣耐久问题
+	fixDedicatedServerClientRefs = true
+	#优化十余种亡灵与幽灵生物每 tick 双端无条件天空光照扫描，以及梦魇潜行者每 tick 日历与名称组件重复分配
+	optimizeSunAndSkyTickProcedures = true
+	#亡灵白天自燃与幽灵日光消散的天空遮挡检测间隔 tick（按实体 ID 自动错峰）
+	#Range: 1 ~ 20
+	sunCheckInterval = 5
+	#修复全阶段首领与分裂生物同 tick 连击双倍复制、受控幼灵到期借尸还魂、转化药剂双端扣减，以及南瓜领主/南瓜爵士受击瞬移穿墙窒息与水火逻辑笔误
+	fixBossTransformAndTeleportBugs = true
+	#修复南瓜领主与无头领主攻击时误拿受击者最大生命值判定自身二阶段血量导致活体炸弹技能失效，以及无头领主把力量增益误加给敌人的 Bug
+	fixBossAttackHealthAndBuff = true
+	#拦截实体与炸弹投射物过程在客户端放置幽灵方块、客户端独立随机瞬移、无条件清除药水事件风暴及炸弹粒子按实体数倍增问题
+	fixEntityTickClientSideMutations = true
+	#优化召唤法杖与传教士帽每 tick 全实体流式排序驯服扫描，以及暗金属套四部件重复执行、无条件清凋零事件风暴与进度重复查询
+	optimizeInventoryAndArmorTicks = true
+	#背包法杖与传教士帽扫描周围未驯服召唤物的间隔 tick
+	#Range: 1 ~ 20
+	minionTameScanInterval = 5
+	#修复坚果锤击落头盔时的附魔头盔复制漏洞、生物头盔复制漏洞、无头盔生成空掉落物实体及冗余背包槽位深拷贝
+	fixNutHammerDisarm = true
+	#修复单格消耗品先扣数量导致空气进冷却可无限连点的漏洞、创造模式误扣消耗品、诡异礼盒副手无挥动动画及魔灯堆叠覆盖丢失问题
+	fixConsumableCooldownAndCreative = true
+	#修复伐木僵尸破盾将空气加入冷却、破防药水与劈木斧不支持模组自定义盾牌，以及全模组物品耐久扣减在创造模式生效和缺失破碎动画音效的问题
+	fixDurabilityAndShieldContext = true
+	#修复猎犬夹、霜噬之刃、震荡打击、暗影溅射、暴风雪等陷阱和范围技能误销毁地面战利品掉落物、画框及传教士误伤自身与同阵营灾厄村民的缺陷
+	fixNonLivingAoeAndTrapDamage = true
+	#为全部 54 个使用进度的过程补充空进度防护，防止整合包通过数据包裁剪进度后触发空指针崩服，并节流暗金属侍从全背包扫描
+	fixMissingAdvancementCrash = true
+
+#方块调度、方块实体同步风暴与物品服务端防崩设置
+[blocks_and_items]
+	#优化暗冰、可破坏邪土、迷醉水洼与亢奋水洼：移除每 tick 无意义的 sendBlockUpdated 全服发包与客户端区块重编译，合并调度步长并修复 == 0.0 负数永久泄漏死循环
+	optimizeTemporaryTickingBlocks = true
+	#暗冰、可破坏邪土与药水洼的倒计时调度步长 tick（总持续时间保持原模组不变）
+	#Range: 1 ~ 20
+	temporaryBlockTickInterval = 5
+	#消除猎犬夹、闭合猎犬夹、棘壳陷阱与蛛网覆层永久每 1~2 tick 空转自调度，改为邻居方块更新瞬时触发，并修复棘壳陷阱恒真笔误及客户端幽灵触发
+	optimizeStaticTrapBlockTicks = true
+	#修复 31 种物品在专用服务端被其他模组读取 appendHoverText 时加载客户端 Screen.hasShiftDown() 引发的崩溃风险
+	fixDedicatedServerItemHoverCrash = true
+	#修复失明法杖因 getDestroySpeed 恒定返回 0.0F 导致手持时无法挖碎任何非瞬破方块的缺陷，将其恢复为原版默认挖掘速度 1.0F
+	fixStaffOfBlindnessDestroySpeed = true
+	#缓存全部 98 种实体的音效注册表查询与 GeckoLib 预构建 RawAnimation 实例，消除每渲染帧与脚步声的重复对象分配 / Cache entity SoundEvent lookups and GeckoLib RawAnimation instances
+	cacheSoundsAndAnimations = true
+
