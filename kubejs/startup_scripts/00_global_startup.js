@@ -9,13 +9,22 @@ global.DRP_DROP_ITEMS = [
 ];
 
 global.DRP_MATERIAL_ITEMS = [
-    {name: 'glass_mix', tag: ''},
-    {name: 'strudy_fabric', tag: 'drp:insulator'}
+    {name: 'glass_mix', tag: 'forge:dusts/glass_mix'},
+    {name: 'strudy_fabric', tag: 'drp:insulator'},
+    {name: 'blue_twilight_crystal_shard', tag: 'drp:twilight_crystal'},
+    {name: 'white_twilight_crystal_shard', tag: 'drp:twilight_crystal'},
+    {name: 'red_twilight_crystal_shard', tag: 'drp:twilight_crystal'}
 ];
 
 global.DRP_BLOCKS = [
     {name: 'unfired_cocke_bricks', tag: 'multiblock', classify: 'early'},
     {name: 'test_block', tag: 'test_tag', classify: 'late'}
+];
+
+global.DRP_DECOR_BLOCKS = [
+    {name: 'blue_twilight_crystal_block', tag: 'decorative', classify: 'decompose'},
+    {name: 'white_twilight_crystal_block', tag: 'decorative', classify: 'decompose'},
+    {name: 'red_twilight_crystal_block', tag: 'decorative', classify: 'decompose'}
 ];
 //#endregion
 

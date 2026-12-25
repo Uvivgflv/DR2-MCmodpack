@@ -12,7 +12,18 @@ const DRPBlockRegistries = (event) => {
         }
         event.create(name)
             .tag(`drp:block/${tag}`)
-            .tag(`drp:bloock_special/${classify}`)
+            .tag(`drp:block_special/${classify}`)
+    });
+
+    global.DRP_DECOR_BLOCKS.forEach((block, index) => {
+        const {name, tag, classify} = block;
+        if(!name || !tag || !classify) {
+            console.error('DRP REGISTER invalid block at '+ index);
+            return;
+        }
+        event.create(name)
+            .tag(`drp:block/${tag}`)
+            .tag(`drp:block_special/${classify}`);
     });
 };
 
@@ -24,7 +35,18 @@ const DRPItemRegistries = (event) => {
             .tag(`drp:classify/${drop.classify}`);
     });
 
-    const MaterialItems = ['glass_mix', 'flint_shard', 'mana_root', 'warped_root'];
+    global.DRP_MATERIAL_ITEMS.forEach((item, index) => {
+        const {name, tag} = item;
+        if(!name || !tag){
+            console.error('DRP REGISTER invalid item material at '+ index);
+            return;
+        }
+        event.create(name)
+            .translationKey(`item.kubejs.${name}`)
+            .tag(tag);
+    });
+
+    const MaterialItems = ['flint_shard', 'mana_root', 'warped_root'];
     MaterialItems.forEach(item => {
         event.create(item).translationKey(`item.kubejs.${item}`);
     });
