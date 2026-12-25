@@ -1,0 +1,68 @@
+Polycore lag analysis - 2026-12-06 22:33 (automatic, the server was lagging)
+30 s, 439 ticks, 721 entities and block entities measured. Worst tick 324.7 ms.
+RESULT: 63.4 ms per tick (14.6 TPS). Main cause: Entities (44.7 ms). Top source: minecraft:skeleton at overworld 70 71 2 (0.55 ms)
+
+=== Where the tick time goes (average ms per tick; 50 ms = 20 TPS)
+  Entities                          44.68 ms
+  Mob spawning & random ticks        5.11 ms
+  Chunk loading & saving             5.10 ms
+  Redstone & scheduled ticks         3.08 ms
+  Network & chunk sending            3.06 ms
+  Other mods & vanilla               1.85 ms
+  Block entities                     0.54 ms
+  Datapack functions                 0.01 ms
+  Polycore tasks                     0.01 ms
+  Autosave                           0.00 ms
+
+=== Costliest sources
+   1.   0.555 ms  entity        minecraft:skeleton
+    at overworld 70 71 2
+   2.   0.521 ms  entity        minecraft:pig
+    at overworld -94 104 73
+   3.   0.511 ms  entity        minecraft:villager
+    at overworld 60 118 155
+   4.   0.421 ms  entity        born_in_chaos_v1:corpse_fish
+    at overworld 21 61 16
+   5.   0.414 ms  entity        deep_dark_regrowth:vault_chest
+    at overworld -21 -11 53
+   6.   0.406 ms  entity        born_in_chaos_v1:corpse_fish
+    at overworld 18 59 24
+   7.   0.389 ms  entity        alexsmobs:tasmanian_devil
+    at overworld -118 115 122
+   8.   0.378 ms  entity        minecraft:skeleton
+    at overworld -49 66 146
+   9.   0.365 ms  entity        minecraft:glow_squid
+    at overworld 66 13 15
+  10.   0.364 ms  entity        born_in_chaos_v1:corpse_fish
+    at overworld 29 62 -11
+
+=== By type
+    6.056 ms     31 x minecraft:skeleton (entity)
+    2.580 ms     10 x born_in_chaos_v1:corpse_fish (entity)
+    2.503 ms     14 x minecraft:creeper (entity)
+    2.155 ms      8 x minecraft:pig (entity)
+    1.981 ms     11 x minecraft:zombie (entity)
+    1.815 ms      7 x deep_dark_regrowth:vault_chest (entity)
+    1.742 ms     10 x minecraft:bat (entity)
+    1.497 ms      5 x alexsmobs:raccoon (entity)
+    1.343 ms      7 x artifacts:mimic (entity)
+    1.325 ms      7 x minecraft:chicken (entity)
+
+=== By mod
+   25.022 ms  minecraft
+    5.742 ms  alexsmobs
+    4.882 ms  born_in_chaos_v1
+    2.241 ms  aquaculture
+    1.815 ms  deep_dark_regrowth
+    1.343 ms  artifacts
+    1.272 ms  irons_spellbooks
+    0.555 ms  graveyard
+
+=== Busiest chunks
+    1.744 ms  overworld chunk 1, -1 (blocks 24, -8): 8 entities, 2 block entities
+    1.603 ms  overworld chunk 1, 0 (blocks 24, 8): 12 entities, 0 block entities
+    1.563 ms  overworld chunk 1, 2 (blocks 24, 40): 11 entities, 0 block entities
+    1.447 ms  overworld chunk 4, 0 (blocks 72, 8): 7 entities, 0 block entities
+    1.400 ms  overworld chunk -1, 2 (blocks -8, 40): 7 entities, 0 block entities
+
+Times are averages per tick over the analysis. Entities include their passengers.

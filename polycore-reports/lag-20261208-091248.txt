@@ -1,0 +1,68 @@
+Polycore lag analysis - 2026-12-08 09:12 (automatic, the server was lagging)
+30 s, 649 ticks, 1317 entities and block entities measured. Worst tick 72.4 ms.
+RESULT: 18.0 ms per tick (20.0 TPS). Main cause: Entities (12.0 ms). Top source: alexsmobs:hammerhead_shark at overworld -1007 56 -14166 (0.22 ms)
+
+=== Where the tick time goes (average ms per tick; 50 ms = 20 TPS)
+  Entities                          12.04 ms
+  Chunk loading & saving             1.87 ms
+  Mob spawning & random ticks        1.77 ms
+  Network & chunk sending            1.12 ms
+  Block entities                     0.66 ms
+  Other mods & vanilla               0.31 ms
+  Redstone & scheduled ticks         0.25 ms
+  Polycore tasks                     0.00 ms
+  Datapack functions                 0.00 ms
+  Autosave                           0.00 ms
+
+=== Costliest sources
+   1.   0.220 ms  entity        alexsmobs:hammerhead_shark
+    at overworld -1007 56 -14166
+   2.   0.197 ms  entity        alexsmobs:hammerhead_shark
+    at overworld -1006 60 -14165
+   3.   0.195 ms  entity        artifacts:mimic
+    at overworld -16 -34 -1
+   4.   0.180 ms  entity        alexsmobs:hammerhead_shark
+    at overworld -1020 58 -14164
+   5.   0.146 ms  entity        deep_dark_regrowth:ghost_jellyfish
+    at overworld -1004 -20 -14087
+   6.   0.132 ms  entity        minecraft:zombie
+    at overworld -950 -23 -14109
+   7.   0.126 ms  entity        minecraft:armor_stand
+    at overworld 74 5 70
+   8.   0.121 ms  entity        minecraft:armor_stand
+    at overworld 148 -8 76
+   9.   0.119 ms  entity        deep_dark_regrowth:vault_chest
+    at overworld -14 -31 -43
+  10.   0.116 ms  entity        quark:forgotten
+    at overworld -1049 -31 -14207
+
+=== By type
+    1.029 ms     40 x minecraft:tropical_fish (entity)
+    0.850 ms     12 x alexsmobs:raccoon (entity)
+    0.768 ms     11 x quark:shiba (entity)
+    0.598 ms      3 x alexsmobs:hammerhead_shark (entity)
+    0.559 ms     27 x hybrid_aquatic:damselfish (entity)
+    0.483 ms      7 x minecraft:cow (entity)
+    0.475 ms      5 x deep_dark_regrowth:vault_chest (entity)
+    0.459 ms     15 x minecraft:zombie (entity)
+    0.421 ms      6 x alexsmobs:froststalker (entity)
+    0.377 ms      5 x artifacts:mimic (entity)
+
+=== By mod
+    4.864 ms  minecraft
+    2.367 ms  alexsmobs
+    1.752 ms  hybrid_aquatic
+    0.956 ms  deep_dark_regrowth
+    0.951 ms  quark
+    0.377 ms  artifacts
+    0.375 ms  born_in_chaos_v1
+    0.258 ms  creeperoverhaul
+
+=== Busiest chunks
+    1.139 ms  overworld chunk -63, -885 (blocks -1000, -14152): 26 entities, 2 block entities
+    0.537 ms  overworld chunk -63, -886 (blocks -1000, -14168): 4 entities, 1 block entities
+    0.489 ms  overworld chunk 5, 7 (blocks 88, 120): 7 entities, 0 block entities
+    0.442 ms  overworld chunk -66, -885 (blocks -1048, -14152): 12 entities, 1 block entities
+    0.406 ms  overworld chunk -64, -885 (blocks -1016, -14152): 9 entities, 0 block entities
+
+Times are averages per tick over the analysis. Entities include their passengers.

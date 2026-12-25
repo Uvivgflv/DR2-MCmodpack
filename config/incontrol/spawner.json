@@ -1,1 +1,132 @@
-[]
+[
+    {
+        "mob": "born_in_chaos_v1:nightmare_stalker",
+        "persecond": 0.25,
+        "attempts": 2,
+        "amount": {"minimum": 1, "maximum": 1},
+        "conditions": {
+            "dimension": "alpha_below:alpha_world",
+            "minheight": 40,
+            "maxheight": 100,
+            "maxthis": 3,
+            "maxlocal": 1
+        }
+    },
+    {
+        "mob": "born_in_chaos_v1:dark_vortex",
+        "persecond": 0.25,
+        "attempts": 20,
+        "amount": {"minimum": 1, "maximum": 3},
+        "conditions": {
+            "dimension": "alpha_below:alpha_world",
+            "minheight": 40,
+            "maxheight": 100,
+            "maxthis": 20,
+            "maxlocal": 25
+        }
+    },
+    {
+        "mob": "alexsmobs:murmur",
+        "persecond": 0.25,
+        "attempts": 10,
+        "amount": {"minimum": 1, "maximum": 1},
+        "conditions": {
+            "dimension": "alpha_below:alpha_world",
+            "minheight": 0,
+            "maxheight": 30,
+            "maxthis": 20,
+            "maxlocal": 25
+        }
+    },
+    {
+        "mob": "alexsmobs:centipede_head",
+        "persecond": 0.25,
+        "attempts": 10,
+        "amount": {"minimum": 1, "maximum": 2},
+        "conditions": {
+            "dimension": "alpha_below:alpha_world",
+            "minheight": 0,
+            "maxheight": 30,
+            "maxthis": 20,
+            "maxlocal": 15
+        }
+    },
+    {
+       "mob": "midnight:nightshade",
+        "persecond": 0.25,
+        "attempts": 10,
+        "amount": {"minimum": 1, "maximum": 1},
+        "conditions": {
+            "dimension": "alpha_below:alpha_world",
+            "minheight": 40,
+            "maxheight": 100,
+            "maxthis": 20,
+            "maxlocal": 15
+        } 
+    },
+    {
+        "mob": "born_in_chaos_v1:restless_spirit",
+        "persecond": 0.25,
+        "attempts": 20,
+        "amount": {"minimum": 1, "maximum": 3},
+        "conditions": {
+            "dimension": "alpha_below:alpha_world",
+            "minheight": 40,
+            "maxheight": 100,
+            "maxthis": 20,
+            "maxlocal": 25
+        }
+    },
+    {
+        "mob": "graveyard:skeleton_creeper",
+        "persecond": 0.25,
+        "attempts": 20,
+        "amount": {"minimum": 1, "maximum": 2},
+        "conditions": {
+            "dimension": "alpha_below:alpha_world",
+            "minheight": 40,
+            "maxheight": 100,
+            "maxthis": 20,
+            "maxlocal": 25
+        }
+    },
+    {
+        "mob": "graveyard:corrupted_pillager",
+        "persecond": 0.25,
+        "attempts": 20,
+        "amount": {"minimum": 1, "maximum": 2},
+        "conditions": {
+            "dimension": "alpha_below:alpha_world",
+            "minheight": 40,
+            "maxheight": 100,
+            "maxthis": 20,
+            "maxlocal": 25
+        }
+    },
+    {
+        "mob": "graveyard:corrupted_vindicator",
+        "persecond": 0.25,
+        "attempts": 20,
+        "amount": {"minimum": 1, "maximum": 2},
+        "conditions": {
+            "dimension": "alpha_below:alpha_world",
+            "minheight": 40,
+            "maxheight": 100,
+            "maxthis": 20,
+            "maxlocal": 25
+        }
+    },
+    {
+        "mob": "graveyard:acolyte",
+        "persecond": 0.25,
+        "attempts": 20,
+        "amount": {"minimum": 1, "maximum": 2},
+        "conditions": {
+            "dimension": "alpha_below:alpha_world",
+            "minheight": 40,
+            "maxheight": 100,
+            "maxthis": 20,
+            "maxlocal": 25
+        }
+    }
+]

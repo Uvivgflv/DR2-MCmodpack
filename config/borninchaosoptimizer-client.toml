@@ -1,0 +1,22 @@
+
+#客户端渲染与资源缓存优化设置 / Client rendering and resource caching optimizations
+[client]
+	#总开关：启用生于混沌客户端渲染与缓存优化 / Master switch: enable Born in Chaos client rendering and cache optimizations
+	enableClientOptimizations = true
+	#缓存全部 83 个实体模型与 4 个三维物品模型的 ResourceLocation，消除每帧每实体 4~6 次字符串拼接与新对象分配 / Cache GeoModel ResourceLocation instances per entity and model
+	cacheGeoResourceLocations = true
+	#自动检测贴图 Alpha 通道：将无半透明像素的实体与三维武器从高开销 entityTranslucent（每帧 CPU 面片深度排序且导致肢体前后穿模）切换为 entityCutoutNoCull，同时完整保留幽灵/追猎者等半透明贴图表现 / Use entityCutoutNoCull for non-translucent textures while preserving translucent ones
+	optimizeOpaqueEntityRenderTypes = true
+	#预编译全部 44 个发光层（*_e.png）的稀疏骨骼与发光面片索引（自动剔除平均 90% 以上完全透明的非发光立方体/面片，零视觉差异） / Prune empty non-glowing cubes and quads in all 44 GeoRenderLayer glow layers
+	optimizeGlowLayers = true
+	#在世界实体渲染阶段延迟合并静态发光层面片，使同类实体本体与发光层各自合并为单次 DrawCall，解决 BufferSource.endBatch 频繁断批占用 20%+ 渲染线程的问题（安装光影模组 Oculus/Iris 时自动让出） / Batch static glow layer quads at the end of entity pass to prevent per-entity BufferSource flushes
+	batchEntityGlowLayers = true
+	#普通体型生物发光眼层最大渲染距离（格，设为 0 表示不限制） / Max render distance in blocks for normal-sized entity glow layers (0 = unlimited)
+	#Range: 0.0 ~ 256.0
+	glowLayerMaxDistance = 64.0
+	#微型虫类生物（高度 < 0.65 格，如尸蝇、幼蛛、血虻）发光层最大渲染距离（格，设为 0 表示不限制） / Max render distance in blocks for tiny bug glow layers (0 = unlimited)
+	#Range: 0.0 ~ 256.0
+	smallMobGlowMaxDistance = 32.0
+	#缓存全部 8 套共 12 件三维自定义盔甲的烘焙骨骼网格与 HumanoidModel 实例（F3+T 自动刷新），消除每帧渲染穿戴者时重复 bakeLayer 与对象分配
+	cacheHumanoidArmorModels = true
+

@@ -1,0 +1,65 @@
+Polycore lag analysis - 2026-12-08 01:53 (automatic, the server was lagging)
+30 s, 630 ticks, 151 entities and block entities measured. Worst tick 245.9 ms.
+RESULT: 26.6 ms per tick (20.0 TPS). Main cause: Entities (9.5 ms). Top source: born_in_chaos_v1:nightmare_stalker at alpha_below:alpha_world -161 67 296 (0.96 ms)
+
+=== Where the tick time goes (average ms per tick; 50 ms = 20 TPS)
+  Entities                           9.51 ms
+  Mob spawning & random ticks        9.21 ms
+  Network & chunk sending            3.95 ms
+  Chunk loading & saving             2.12 ms
+  Other mods & vanilla               1.45 ms
+  Redstone & scheduled ticks         0.22 ms
+  Block entities                     0.13 ms
+  Datapack functions                 0.02 ms
+  Polycore tasks                     0.01 ms
+  Autosave                           0.00 ms
+
+=== Costliest sources
+   1.   0.960 ms  entity        born_in_chaos_v1:nightmare_stalker
+    at alpha_below:alpha_world -161 67 296
+   2.   0.544 ms  entity        aquaculture:brown_trout
+    at alpha_below:alpha_world -201 61 264
+   3.   0.396 ms  entity        aquaculture:smallmouth_bass
+    at alpha_below:alpha_world -201 62 267
+   4.   0.362 ms  entity        aquaculture:smallmouth_bass
+    at alpha_below:alpha_world -201 62 266
+   5.   0.358 ms  entity        aquaculture:perch
+    at alpha_below:alpha_world -178 60 277
+   6.   0.356 ms  entity        aquaculture:bluegill
+    at alpha_below:alpha_world -184 61 273
+   7.   0.351 ms  entity        aquaculture:bluegill
+    at alpha_below:alpha_world -186 60 271
+   8.   0.349 ms  entity        aquaculture:carp
+    at alpha_below:alpha_world -195 62 269
+   9.   0.346 ms  entity        aquaculture:bluegill
+    at alpha_below:alpha_world -201 60 270
+  10.   0.341 ms  entity        aquaculture:carp
+    at alpha_below:alpha_world -188 59 266
+
+=== By type
+    2.614 ms      8 x aquaculture:bluegill (entity)
+    1.333 ms      4 x aquaculture:carp (entity)
+    1.065 ms      3 x aquaculture:smallmouth_bass (entity)
+    1.006 ms      3 x aquaculture:perch (entity)
+    1.005 ms     43 x minecraft:item (entity)
+    0.972 ms      3 x aquaculture:brown_trout (entity)
+    0.960 ms      1 x born_in_chaos_v1:nightmare_stalker (entity)
+    0.129 ms      1 x minecraft:player (entity)
+    0.066 ms     37 x minecraft:mob_spawner (block entity)
+    0.014 ms     18 x apotheosis:boss_spawner (block entity)
+
+=== By mod
+    6.989 ms  aquaculture
+    1.217 ms  minecraft
+    0.960 ms  born_in_chaos_v1
+    0.014 ms  apotheosis
+    0.007 ms  quark
+
+=== Busiest chunks
+    3.533 ms  alpha_below:alpha_world chunk -13, 16 (blocks -200, 264): 10 entities, 0 block entities
+    1.362 ms  alpha_below:alpha_world chunk -12, 17 (blocks -184, 280): 4 entities, 0 block entities
+    1.335 ms  alpha_below:alpha_world chunk -12, 16 (blocks -184, 264): 4 entities, 0 block entities
+    1.089 ms  alpha_below:alpha_world chunk -11, 18 (blocks -168, 296): 2 entities, 0 block entities
+    0.336 ms  alpha_below:alpha_world chunk -14, 17 (blocks -216, 280): 1 entities, 0 block entities
+
+Times are averages per tick over the analysis. Entities include their passengers.

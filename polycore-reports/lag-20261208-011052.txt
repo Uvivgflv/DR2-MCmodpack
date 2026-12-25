@@ -1,0 +1,67 @@
+Polycore lag analysis - 2026-12-08 01:10 (automatic, the server was lagging)
+30 s, 509 ticks, 613 entities and block entities measured. Worst tick 221.9 ms.
+RESULT: 45.4 ms per tick (17.0 TPS). Main cause: Entities (27.8 ms). Top source: the_deep_void:abductor at overworld -69 -3 81 (0.34 ms)
+
+=== Where the tick time goes (average ms per tick; 50 ms = 20 TPS)
+  Entities                          27.76 ms
+  Mob spawning & random ticks        6.19 ms
+  Chunk loading & saving             3.71 ms
+  Network & chunk sending            3.16 ms
+  Redstone & scheduled ticks         2.99 ms
+  Other mods & vanilla               1.20 ms
+  Block entities                     0.33 ms
+  Datapack functions                 0.01 ms
+  Polycore tasks                     0.01 ms
+  Autosave                           0.00 ms
+
+=== Costliest sources
+   1.   0.345 ms  entity        the_deep_void:abductor
+    at overworld -69 -3 81
+   2.   0.319 ms  entity        minecraft:item
+    at overworld -121 110 187
+   3.   0.280 ms  entity        alexsmobs:catfish
+    at twilightforest:twilight_forest -1679 -1 559
+   4.   0.257 ms  entity        alexsmobs:raccoon
+    at overworld -33 68 85
+   5.   0.247 ms  entity        alexsmobs:catfish
+    at twilightforest:twilight_forest -1948 -1 586
+   6.   0.242 ms  entity        alexsmobs:catfish
+    at twilightforest:twilight_forest -1700 -1 584
+   7.   0.240 ms  entity        alexsmobs:catfish
+    at twilightforest:twilight_forest -1700 -1 583
+   8.   0.239 ms  entity        the_deep_void:masked_hunter
+    at overworld -141 68 18
+   9.   0.235 ms  entity        minecraft:fox
+    at overworld -103 68 77
+  10.   0.231 ms  entity        minecraft:rabbit
+    at overworld -48 113 182
+
+=== By type
+    3.847 ms     30 x alexsmobs:catfish (entity)
+    2.361 ms     27 x twilightforest:minotaur (entity)
+    1.899 ms     11 x minecraft:pig (entity)
+    1.868 ms     10 x minecraft:cow (entity)
+    1.306 ms      9 x alexsmobs:caiman (entity)
+    1.249 ms      8 x twilightforest:boar (entity)
+    0.956 ms      5 x minecraft:wolf (entity)
+    0.917 ms     12 x twilightforest:deer (entity)
+    0.869 ms      4 x alexsmobs:raccoon (entity)
+    0.821 ms      7 x minecraft:cave_spider (entity)
+
+=== By mod
+   10.220 ms  minecraft
+    8.215 ms  twilightforest
+    6.865 ms  alexsmobs
+    0.792 ms  the_deep_void
+    0.561 ms  artifacts
+    0.005 ms  apotheosis
+    0.005 ms  quark
+
+=== Busiest chunks
+    1.339 ms  twilightforest:twilight_forest chunk -109, 31 (blocks -1736, 504): 9 entities, 2 block entities
+    1.068 ms  twilightforest:twilight_forest chunk -107, 36 (blocks -1704, 584): 5 entities, 0 block entities
+    1.036 ms  overworld chunk -11, 6 (blocks -168, 104): 6 entities, 0 block entities
+    0.970 ms  twilightforest:twilight_forest chunk -112, 31 (blocks -1784, 504): 7 entities, 1 block entities
+    0.715 ms  overworld chunk -6, 5 (blocks -88, 88): 4 entities, 0 block entities
+
+Times are averages per tick over the analysis. Entities include their passengers.
