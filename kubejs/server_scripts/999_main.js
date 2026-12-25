@@ -7,6 +7,10 @@ GTCEuServerEvents.oreVeins(event => {
     GTOreVeinsOverworldRegistriesEvent(event);
     GTOreVeinsAlphaRegistriesEvent(event);   
 })
+
+GTCEuServerEvents.fluidVeins(event => {
+    DRPFluidVeinsEvent(event);
+})
 //#endregion
 
 //#region Tags events

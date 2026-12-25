@@ -6,20 +6,34 @@ const MaterialIconSetsRegistriesEvent = (event) => {
 
 
 const OreBlockRegistriesEvent = (event) => {
-    /**
-     * event.create('blockium', 'ore') // 
-        .stateSupplier(() => Block.getBlock('my_mod:blockium').defaultBlockState()) // 
-        .baseModelLocation('my_mod:block/blockium') // 
-        .unificationEnabled(true)
-        .materialIconType(GTMaterialIconType.ore)
-        .generationCondition(ItemGenerationCondition.hasOreProperty)
-     */
-    event.create('depthrock', 'ore')
-        .stateSupplier(() => Block.getBlock('undergarden:depthrock').defaultBlockState())
-        .baseModelLocation('undergarden:block/depthrock')
-        .unificationEnabled(true)
-        .materialIconType(GTMaterialIconType.ore)
-        .generationCondition(ItemGenerationCondition.hasOreProperty)
+    
+    const StoneTypes = [
+        'undergarden:depthrock',
+        'darkerdepths:grimestone',
+        'deep_dark_regrowth:grimstone',
+        'minecraft:packed_mud',
+        'yungscavebiomes:ancient_sand',
+        'yungscavebiomes:ancient_sandstone',
+        'yungscavebiomes:layered_ancient_sandstone',
+        'darkerdepths:aridrock',
+        'darkerdepths:duskrock',
+        'darkerdepths:darkslate',
+        'hybrid_aquatic:red_brinestone',
+        'hybrid_aquatic:orange_brinestone',
+        'hybrid_aquatic:yellow_brinestone',
+        'hybrid_aquatic:schist'
+    ];
+
+    StoneTypes.forEach(type => {
+        const [mod, block] = type.split(':');
+        event.create(block, 'ore')
+            .stateSupplier(() => Block.getBlock(type).defaultBlockState())
+            .baseModelLocation(mod+':block/'+block)
+            .unificationEnabled(true)
+            .materialIconType(GTMaterialIconType.ore)
+            .generationCondition(ItemGenerationCondition.hasOreProperty)
+    });
+
 };
 
 const OreLayersRegistriesEvent = (event) => {
@@ -28,7 +42,7 @@ const OreLayersRegistriesEvent = (event) => {
         .dimensions("twilightforest:twilight_forest"); 
 
     event.create("overworld")
-        .targets("#minecraft:stone_ore_replaceables", '#minecraft:deepslate_ore_replaceables')
+        .targets("#minecraft:stone_ore_replaceables", '#minecraft:deepslate_ore_replaceables', 'darkerdepths:darkslate' )
         .dimensions("minecraft:overworld");
 
     event.create("alpha")
@@ -135,4 +149,18 @@ const UGMaterialRegisteriesEvent = (event) => {
         );
 
     
+};
+
+const DRPFluidMaterialRegistriesEvent = (event) => {
+    event.create('glowshroom_fluid')
+        .liquid(new GTFluidBuilder()
+            .color(0x66CCFF)
+            .luminosity(10)
+            .temperature(300)
+            .viscosity(1000)
+            .density(1.0)
+            .block())
+        .color(0x66CCFF)
+        .iconSet(GTMaterialIconSet.DULL)
+        .flags(GTMaterialFlags.DISABLE_MATERIAL_RECIPES);
 };

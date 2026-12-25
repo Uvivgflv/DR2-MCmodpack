@@ -1,4 +1,4 @@
-//priority 100
+//priority 90
 const DRPItemTagEvent = (event) => {
     const ChestNuggets = [
         'gtceu:copper_nugget',
@@ -51,4 +51,26 @@ const DRPItemTagEvent = (event) => {
     event.remove('forge:ingots/steel', SteelIngotRemove);
     event.remove('forge:storage_blocks/steel', SteelBlockRemove);
     event.remove('forge:nuggets/steel', SteelNuggetRemove);
+};
+
+const DRPBlockTagEvent = (event) => {
+    const T1MineablePick = [
+        /^gtceu:depthrock_.*_ore/,
+        /^gtceu:ancient_sandstone_.*_ore/,
+        /^gtceu:layered_ancient_sandstone_.*_ore/
+    ];
+
+    const T2MineablePick = [
+
+    ];
+
+    const T1MineableShovel = [
+
+    ];
 }
+
+const DRPBiomeTagEvent = (event) => {
+    const MagicOW = [
+
+    ];
+};

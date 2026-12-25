@@ -4,10 +4,10 @@ const AllOreVeinsEvent = (event) => {
 };
 
 const GTOreVeinsOverworldRegistriesEvent = (event) => {
-   event.add("drp:ow_chalcopyrite_copper", (vein) => {
+  event.add("drp:ow_chalcopyrite_copper", (vein) => {
 
     vein.weight(40);
-    vein.clusterSize(24);
+    vein.clusterSize(44);
     vein.density(0.9);
     vein.discardChanceOnAirExposure(0.0);
     //vein.biomes('#dark_realms2:copper_spawn_biome')
@@ -15,7 +15,6 @@ const GTOreVeinsOverworldRegistriesEvent = (event) => {
 
     vein.layer("overworld");
 
-    //vein.heightRangeUniform(45, 100); 
     vein.heightRangeTriangle(20, 80);
 
     vein.veinedVeinGenerator(generator => generator
@@ -31,26 +30,29 @@ const GTOreVeinsOverworldRegistriesEvent = (event) => {
     //.minYLevel(30)
     //.maxYLevel(80)
   )
-
-    // vein.layeredVeinGenerator((generator) =>
-    //   generator.buildLayerPattern((pattern) =>
-    //     pattern
-    //       .layer((l) => l.weight(3).mat(GTMaterials.Copper).size(2, 4))
-    //       .layer((l) => l.weight(2).mat(GTMaterials.Chalcopyrite).size(1, 1)),
-    //   ),
-    // );
   });
 
   event.add("drp:ow_pure_copper", (vein) => {
 
-    vein.weight(32);
+    vein.weight(16);
     vein.clusterSize(16);
     vein.density(0.5);
-    vein.discardChanceOnAirExposure(0.0);
+    vein.discardChanceOnAirExposure(1.0);
 
     vein.layer("overworld");
+    vein.dimensions("minecraft:overworld");
+    vein.biomes("#forge:is_mountain")
 
-    vein.heightRangeTriangle(50, 120);
+    vein.heightRangeTriangle(70, 120);
+    //vein.heightRange({ height: {
+    //     type: "uniform",
+    //     min_inclusive: {
+    //         absolute: -60
+    //     },
+    //     max_inclusive: {
+    //         absolute: 20
+    //     }
+    // }})
 
     vein.layeredVeinGenerator((generator) => {
       generator.buildLayerPattern((pattern) => 
@@ -61,21 +63,56 @@ const GTOreVeinsOverworldRegistriesEvent = (event) => {
 
   event.add("drp:ow_high_coal", (vein) => {
 
-    vein.weight(42);
-    vein.clusterSize(24);
-    vein.density(0.6);
+    vein.weight(50);
+    vein.clusterSize(65);
+    vein.density(0.8);
     vein.discardChanceOnAirExposure(0.0);
 
     vein.layer("overworld");
+    vein.dimensions('minecraft:overworld');
+    vein.biomes('#forge:is_mountain');
 
-    vein.heightRangeUniform(80, 200);
+    //vein.heightRangeUniform(80, 160);
 
-    vein.layeredVeinGenerator((generator) => {
-      generator.buildLayerPattern((pattern) => 
-        pattern
-          .layer((l) => l.weight(5).mat(GTMaterials.Coal).size(2, 5))
-          .layer((l) => l.weight(3).mat(GTMaterials.Coal).size(1, 2)))
-    });
+    vein.veinedVeinGenerator(generator => generator
+    .oreBlock(GTMaterials.Coal, 4)
+    .rareBlock(GTMaterials.Coal, 1)
+    .rareBlockChance(0.15)
+    .veininessThreshold(0.1)
+    .maxRichnessThreshold(0.3)
+    .minRichness(0.3)
+    .maxRichness(0.5)
+    .edgeRoundoffBegin(10)
+    .maxEdgeRoundoff(0.2)
+    .maxYLevel(160)
+    .minYLevel(75));
+  });
+
+  event.add("drp:ow_swamp_coal", (vein) => {
+
+    vein.weight(64);
+    vein.clusterSize(65);
+    vein.density(0.9);
+    vein.discardChanceOnAirExposure(0.0);
+
+    vein.layer("overworld");
+    vein.dimensions('minecraft:overworld');
+    vein.biomes('#forge:is_swamp');
+
+    //vein.heightRangeUniform(0, 75);
+
+    vein.veinedVeinGenerator(generator => generator
+    .oreBlock(GTMaterials.Coal, 4)
+    .rareBlock(GTMaterials.get('bithum_coal'), 3)
+    .rareBlockChance(0.15)
+    .veininessThreshold(0.1)
+    .maxRichnessThreshold(0.3)
+    .minRichness(0.3)
+    .maxRichness(0.5)
+    .edgeRoundoffBegin(10)
+    .maxEdgeRoundoff(0.2)
+    .maxYLevel(75)
+    .minYLevel(0));
   });
 
   event.add("drp:ow_deep_coal", (vein) => {
@@ -87,7 +124,7 @@ const GTOreVeinsOverworldRegistriesEvent = (event) => {
 
     vein.layer("overworld");
 
-    vein.heightRangeUniform(12, 65);
+    //vein.heightRangeUniform(12, 65);
 
     vein.veinedVeinGenerator(generator => generator
     .oreBlock(GTMaterials.Coal, 4)
@@ -98,7 +135,9 @@ const GTOreVeinsOverworldRegistriesEvent = (event) => {
     .minRichness(0.3)
     .maxRichness(0.5)
     .edgeRoundoffBegin(10)
-    .maxEdgeRoundoff(0.2));
+    .maxEdgeRoundoff(0.2)
+    .maxYLevel(25)
+    .minYLevel(-15));
   });
 
   event.add("drp:ow_diamond_vein", (v) => {
@@ -160,6 +199,112 @@ const GTOreVeinsOverworldRegistriesEvent = (event) => {
     .maxRichness(0.5)
     .edgeRoundoffBegin(10)
     .maxEdgeRoundoff(0.2));
+  });
+
+  event.add("drp:ow_deep_iron", (v) => {
+    v.weight(50);
+    v.clusterSize(48);
+    v.density(0.9);
+    v.discardChanceOnAirExposure(1.0);
+
+    v.layer("overworld");
+
+    //v.heightRangeUniform(-30, -55);
+
+    v.dikeVeinGenerator(generator => generator
+    .withBlock(GTMaterials.Magnetite, 3, -10, 0)
+    .withBlock(GTMaterials.Hematite, 1, 5, 15)
+    .minYLevel(-15)
+    .maxYLevel(20)
+    )
+  });
+
+  event.add("drp:ow_deep_copper", (v) => {
+    v.weight(50);
+    v.clusterSize(48);
+    v.density(0.9);
+    v.discardChanceOnAirExposure(1.0);
+
+    v.layer("overworld");
+
+    //v.heightRangeUniform(-30, -55);
+
+    v.dikeVeinGenerator(generator => generator
+    .withBlock(GTMaterials.Chalcopyrite, 3, -10, 0)
+    .withBlock(GTMaterials.Pyrite, 1, 5, 15)
+    .minYLevel(-15)
+    .maxYLevel(20)
+    )
+  });
+
+  event.add("drp:ow_deep_copper_inverse", (v) => {
+    v.weight(50);
+    v.clusterSize(48);
+    v.density(0.9);
+    v.discardChanceOnAirExposure(1.0);
+
+    v.layer("overworld");
+
+    //v.heightRangeUniform(-30, -55);
+
+    v.dikeVeinGenerator(generator => generator
+    .withBlock(GTMaterials.Pyrite, 3, -10, 0)
+    .withBlock(GTMaterials.Chalcopyrite, 1, 5, 15)
+    .minYLevel(-15)
+    .maxYLevel(20)
+    )
+  });
+
+  event.add("drp:ow_cassetirite", (vein) => {
+    vein.weight(32);
+    vein.clusterSize(32);
+    vein.density(0.9);
+    vein.discardChanceOnAirExposure(1.0);
+
+    vein.layer("overworld");
+    vein.dimensions('minecraft:overworld');
+    vein.biomes('#forge:is_mountain');
+    
+    //vein.heightRangeTriangle(65, 120);
+
+    vein.veinedVeinGenerator(generator => generator
+    .oreBlock(GTMaterials.Cassiterite, 4)
+    .rareBlock(GTMaterials.Stibnite, 1)
+    .rareBlockChance(0.15)
+    .veininessThreshold(0.1)
+    .maxRichnessThreshold(0.3)
+    .minRichness(0.3)
+    .maxRichness(0.5)
+    .edgeRoundoffBegin(10)
+    .maxEdgeRoundoff(0.2)
+    .maxYLevel(120)
+    .minYLevel(65));
+  });
+
+  event.add("drp:deep_hot_magnetite", (vein) => {
+    vein.weight(64);
+    vein.clusterSize(32);
+    vein.density(0.9);
+    vein.discardChanceOnAirExposure(1.0);
+
+    vein.layer("overworld");
+    vein.dimensions("minecraft:overworld")
+    vein.biomes("darkerdepths:molten_cavern")
+
+    //vein.heightRangeUniform(12, 65);
+
+    vein.veinedVeinGenerator(generator => generator
+    .oreBlock(GTMaterials.Magnetite, 6)
+    .rareBlock(GTMaterials.Hematite, 1)
+    .rareBlockChance(0.15)
+    .veininessThreshold(0.1)
+    .maxRichnessThreshold(0.3)
+    .minRichness(0.3)
+    .maxRichness(0.5)
+    .edgeRoundoffBegin(10)
+    .maxEdgeRoundoff(0.2)
+    .maxYLevel(20)
+    .minYLevel(-50));
   })
   /**
    * cassetirite sand spawn in deserts on surface in sand
@@ -173,7 +318,7 @@ const GTOreVeinsOverworldRegistriesEvent = (event) => {
 
     //iron, magnetite, hematite [] [] [x]
 
-    //diamonds []
+    //diamonds [x]
 
     //gold (maybe will deprecated from this world) []
 };
@@ -521,4 +666,18 @@ const GTOreVeinsMidnightRegistriesEvent = (event) => {
   //tenebrium
   //titanium
   
+};
+
+const DRPFluidVeinsEvent = (event) => {
+  event.add('drp:glowshroom_fluid_vein', (vein) => {
+    vein.fluid(() => GTMaterials.get('glowshroom_fluid').getFluid());
+    vein.dimensions('twilightforest:twilight_forest');
+    vein.biomes(1000, 'darkerdepths:glowshroom_forest');
+    vein.minimumYield(100);
+    vein.maximumYield(300);
+    vein.weight(20);
+    vein.depletionAmount(1);
+    vein.depletionChance(100);
+    vein.depletedYield(50);
+  });
 };

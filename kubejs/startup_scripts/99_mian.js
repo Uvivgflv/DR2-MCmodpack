@@ -8,6 +8,7 @@ GTCEuStartupEvents.registry('gtceu:material', event => {
   AlphaBelowMaterialRegistriesEvent(event);
   //TWMaterialRegistriesEvent(event); //!replace malum materials to GTMaterials
   UGMaterialRegisteriesEvent(event);
+  DRPFluidMaterialRegistriesEvent(event);
 });
 
 GTCEuStartupEvents.registry('gtceu:world_gen_layer', event => {
