@@ -467,3 +467,62 @@ GTCEuServerEvents.fluidVeins(event => { DRPFluidVeinsEvent(event); });
 # Замечания (low priority)
 - Проверить biome tag на спавн структур и возможно удалить его для будущих кастомных структур
 - Слой камня из DD не целиком заменяет обычный `minecraft:stone` уровнем ниже y:-32
+
+# 9. Контекст сессии 16.12.2026 (для продолжения в новом чате)
+
+## 9.1. Git / ветки
+
+- Инстанс: `D:\prismLauncher\instances\drp\minecraft` (MC 1.20.1, Forge). Remote `origin` = `https://github.com/Uvivgflv/DR2-MCmodpack.git`.
+- Договорённость: вся незаконченная работа по worldgen/crystal идёт в ветку `2.x_worldgen_feature` (создана от `dev_2.x` и запушена, tracking `origin/2.x_worldgen_feature`). После завершения настроек — мерж в `dev_2.x`.
+- `dev_2.x` синхронизирована с `origin/dev_2.x` (оба на `25be764`); ранее `dev_2.x` следила за `origin/main` («ahead 56»).
+- Коммиты (последние сверху):
+  - `7d868f2` v2.0.4 crystal blocks and shards registration (`dev_2.x`-предки: `cfe6724`…):
+    - `kubejs/startup_scripts/00_global_startup.js`: `DRP_MATERIAL_ITEMS` = `glass_mix` (`forge:dusts/glass_mix`), `strudy_fabric` (`drp:insulator`), `blue/white/red_twilight_crystal_shard` (`drp:twilight_crystal`); добавлен `global.DRP_DECOR_BLOCKS` = `blue/white/red_twilight_crystal_block` (`tag: decorative`, `classify: decompose`).
+    - `kubejs/startup_scripts/drp/00_registrations.js`: цикл по `DRP_DECOR_BLOCKS` в `DRPBlockRegistries`; исправлен цикл по `DRP_MATERIAL_ITEMS` — было `event.create(item)` и `` `item.kubejs.${item}` `` (объект вместо строки → id `kubejs:[object Object]`), стало `event.create(name)` + `` `item.kubejs.${name}` ``; убран дубликат `glass_mix` из локального `MaterialItems` (KubeJS кидает `IllegalArgumentException: Duplicate key '<id>' in registry '<registry>'!`); добавлен `return` при невалидном декоративном блоке; опечатка тега `drp:bloock_special` → `drp:block_special`.
+  - `cfe6724` v2.0.4 art: placeholder-текстуры `kubejs/assets/kubejs/textures/block/{blue,white,red}_twilight_crystal_block.png` (16×16 RGBA).
+  - `25be764` chore: `.opencode/`, `opencode.json` в `.gitignore`.
+  - `bb41764` docs: этот план.
+  - `0ad458e` configs/mods: см. разделы §8.10/8.11 (моды, worldstripper, spawnbiomes, apotheosis, polycore/modernfix, lag reports).
+  - `86f3cd4` worldgen scripts/materials: ore veins, `glowshroom_fluid`, ore block registrations, darkslate в overworld ore layer, drp-теги.
+  - `60e052d` twilight forest deep layer: `crystal_depths`, darkslate-фичи, TF dimension/noise/carvers overrides, `remove_mythical_flowers.json.dis`, `add_mythical_flowers_to_twilightforest.json`, `add_runewood_to_twilightforest.json`.
+- `scripts/` в `.gitignore` → `scripts/gen-block-texture.js` НЕ в git (спросить пользователя, нужен ли он в репо; если да — `git add -f` или исключение в `.gitignore`).
+- Осторожно: в репо попадают рантайм-файлы `polycore-reports/`, `config/spark/activity.json`, `config/chunky/tasks/...` — они меняются при запуске игры; не коммитить `git add -A` без разбора.
+
+## 9.2. Генератор текстур-заглушек (`scripts/gen-block-texture.js`)
+
+- Чистый Node (без зависимостей, свой PNG-энкодер на zlib), детерминированный шум 16×16 RGBA, 16 фирменных цветов Minecraft (`black`, `dark_blue`, `dark_green`, `dark_aqua`, `dark_red`, `dark_purple`, `gold`, `gray`, `dark_gray`, `blue`, `green`, `aqua`, `red`, `light_purple`, `yellow`, `white`); цвет можно именем или номером 1–16.
+- Запуск: `node scripts/gen-block-texture.js <name[|namespace:name] [color]>` либо интерактивно (очередь строк в stdin — работает через pipe). Пример: `node scripts/gen-block-texture.js red_twilight_crystal_block red`.
+- Вывод: `kubejs/assets/<namespace>/textures/block/<name>.png` (по умолчанию namespace `kubejs`), перезаписывает существующий.
+- У KubeJS-блока дефолтная текстура `kubejs:block/<path id>` и модель `minecraft:block/cube_all` (проверено в байткоде `BlockBuilder`), отдельные model/json не нужны.
+
+## 9.3. Пещеры в deep-слое: механика и данные
+
+- `kubejs/data/drp/worldgen/biome/crystal_depths.json`: `carvers = {"air": "twilightforest:tf_caves"}` (было `{}`); секции features/spawners пока пустые (см. §8.12/8.13).
+- КЛЮЧЕВОЕ: ванильный `NoiseBasedChunkGenerator.applyCarvers` берёт `carverBiome` чанка по углу `(chunkMinX, y=0, chunkMinZ)` (кварт Y=0 = block y=0). `TFBiomeProvider`/`TerrainColumn` на y=0 отдают поверхностный биом → **карверы deep-биомов (`crystal_depths`, `darkerdepths:glowshroom_forest`) не используются вообще**; весь столбец режется карверами поверхностного биома под углом чанка.
+- Карверы TF-биомов (поверхностных): почти все → `tf_caves`; `highlands` → `highland_caves`; `lake`, `stream`, `thornlands`, `final_plateau` → `{}`.
+- `drp:crystal_depths` встречается в `biome_layers` биомов: `dense_forest`, `fire_swamp`, `highlands`, `oak_savannah`, `snowy_forest`, `swamp` — у всех поверхностных есть карверы → пещеры в кристальном слое генерируются.
+- Скан сейва `saves\... (3)`, регион `dimensions\twilightforest\twilight_forest\region` (полные чанки с `drp:crystal_depths`, cave_air по колонке):
+  - угол в `dense_forest`: 401 чанк, avg cave_air 1218.8 (151 чанк с нулём);
+  - `highlands`: 165, avg 1037.1 (88 нулевых);
+  - `oak_savannah`: 101, avg 1661.9 (20 нулевых);
+  - угол `stream`/`thornlands`: 0 пещер.
+  То есть «0 пещер» в отдельных кристальных чанках — норма (нулевые чанки и углы stream/thornlands).
+- ОГРАНИЧЕНИЕ пользователя: у `thornlands` свои пещеры троллей — НЕ добавлять ему `tf_caves` (и вообще не трогать); `stream`/`lake`/`final_plateau` тоже `{}` оставляем.
+- Оверрайды карверов уже лежат в `kubejs/data/twilightforest/worldgen/configured_carver/{tf_caves,highland_caves}.json` (радиусы ×2.5 — см. §8.12; перед тюнингом сверить значения в файлах). Поменять «какой биом даёт карверы в deep» без миксина/мода нельзя.
+- Открытый вопрос: гарантировать ли более плотные пещеры (тюнить `tf_caves`/`highland_caves`) или оставить как есть. Не решено.
+
+## 9.4. Что сделать дальше (next steps)
+
+1. Запустить игру и проверить после `7d868f2`/`cfe6724`: в startup-логе KubeJS нет `Duplicate key`/`IllegalArgumentException`; блоки `kubejs:blue_twilight_crystal_block` (и white/red) с плейсхолдер-текстурами видны; предметы `kubejs:*_twilight_crystal_shard` зарегистрированы (иконок/моделей у них пока нет — заглушки не создавались).
+2. Кристальные структуры по §8.13 (не начато): ждём от пользователя список/файлы `.nbt` в `kubejs/data/drp/structures/crystal_depths/`; затем configured_feature + placed_feature с `minecraft:template` (VanillaBackport) и biome_modifier `forge:add_features` на шаге `underground_decoration` для `drp:crystal_depths` (и при желании `darkerdepths:glowshroom_forest`). Параметры из §8.13.2 (частота, Y-диапазон, rotations) — уточнить у пользователя.
+3. Пещеры: по ответу пользователя либо ничего, либо аккуратно тюнить только `tf_caves`/`highland_caves` (не `thornlands`).
+4. Спросить про `scripts/gen-block-texture.js` в git.
+5. По завершении — мерж `2.x_worldgen_feature` → `dev_2.x` и push.
+
+## 9.5. Окружение / инструменты
+
+- Python 3.14 + `nbtlib` (PIL/Pillow нет); Node в PATH; `javap`: `C:\Program Files\Microsoft\jdk-17.0.15.6-hotspot\bin\javap.exe`.
+- MC-джарка: `C:\Users\Dimas\AppData\Roaming\PrismLauncher\libraries\net\minecraft\client\1.20.1-20230612.114412\client-1.20.1-20230612.114412-slim.jar`.
+- KubeJS: `mods/kubejs-forge-2001.6.5-build.26.jar` (`RegistryEventJS.create(String[, String])`, `RegistryInfo` — дубликат id = `IllegalArgumentException("Duplicate key '%s' in registry '%s'!")`).
+- TF: `mods/twilightforest-1.20.1-4.3.2508-universal.jar`; DD: `mods/Darker Depths-1.20.1-2.1.5.jar`; VanillaBackport: `mods/VanillaBackport-forge-1.20.1-1.1.7.10.jar` (+ `mods\Platform-forge-1.20.1-1.3.4.jar`).
+- Временные скрипты/классы: `%TEMP%\opencode\` (`scan_tf*.py`, `cornercave.py`, `vcls\`, `kjsreg\`), сканы делались по последнему сейву (`saves\… (3)`).
