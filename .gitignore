@@ -124,3 +124,7 @@ desktop.ini
 node_modules/
 package-lock.json
 
+
+#========LOCAL TOOLING=======
+.opencode/
+opencode.json
