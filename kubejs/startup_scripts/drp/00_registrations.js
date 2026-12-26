@@ -25,6 +25,21 @@ const DRPBlockRegistries = (event) => {
             .tag(`drp:block/${tag}`)
             .tag(`drp:block_special/${classify}`);
     });
+
+    global.DRP_HEAT_PROVIDE_BLOCKS.forEach(block => { //блоки изменяющие блокстейт мранца и наносящие урон огнем
+        const builder = event.create(block.name)
+            .tag(`darkerdepths:${block.tag}`)
+            .tag('darkerdepths:high_heat')
+            .tag(`drp:block_special/${block.classify}`)
+        if (block.stepDamage) {
+            builder.steppedOn(ctx =>{
+                if(ctx.level.isClientSide()) return;
+                if(ctx.entity.isLiving()) {
+                    ctx.entity.attack(ctx.entity.damageSources().onFire(), block.stepDamage);
+                }
+            });
+        }
+    });
 };
 
 const DRPItemRegistries = (event) => {

@@ -60,6 +60,25 @@
         }
       },
       {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:vertical_gradient",
+          "false_at_and_above": {
+            "absolute": -28
+          },
+          "random_name": "drp:grimestone_layer",
+          "true_at_and_below": {
+            "absolute": -32
+          }
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": {
+            "Name": "darkerdepths:grimestone"
+          }
+        }
+      },
+      {
         "type": "minecraft:sequence",
         "sequence": [
           {

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:template",
+  "config": {
+    "templates": [
+      { "data": { "id": "drp:crystal_depths/blue_medium_crystal" }, "weight": 1 },
+      { "data": { "id": "drp:crystal_depths/red_medium_crystal" }, "weight": 1 },
+      { "data": { "id": "drp:crystal_depths/white_medium_crystal" }, "weight": 1 }
+    ]
+  }
+}

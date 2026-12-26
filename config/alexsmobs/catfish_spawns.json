@@ -39,6 +39,11 @@
         "type": "REGISTRY_NAME",
         "negate": false,
         "value": "twilightforest:stream"
+      },
+      {
+        "type": "REGISTRY_NAME",
+        "negate": false,
+        "value": "twilightforest:lake"
       }
     ]
   ]

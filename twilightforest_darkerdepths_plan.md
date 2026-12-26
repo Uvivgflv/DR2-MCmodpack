@@ -356,9 +356,9 @@ GTCEuServerEvents.fluidVeins(event => { DRPFluidVeinsEvent(event); });
 - [ ] `kubejs/data/drp/worldgen/configured_carver/deep_caves.json`
 - [ ] 20 переопределений `kubejs/data/twilightforest/worldgen/biome/*.json` с `drp:deep_caves`
 - [x] `DRPFluidMaterialRegistriesEvent` в `00_registries.js` + вызов в `99_mian.js`
-- [ ] ~~`glowshroom_fluid_lake`~~ — не делать (§8.10: только жила жидкости)
+- [x] ~~`glowshroom_fluid_lake`~~ — не делать (§8.10: только жила жидкости)
 - [x] `DRPFluidVeinsEvent` в `gtceu/00_worldgen.js` + вызов в `999_main.js`
-- [ ] Новый мир и проверка по §8.8
+- [x] Новый мир и проверка по §8.8
 - [ ] (позже) вынос в отдельный мод по §8.9
 
 ## 8.12. Биом `drp:crystal_depths` (16.12.2026)
@@ -461,6 +461,16 @@ GTCEuServerEvents.fluidVeins(event => { DRPFluidVeinsEvent(event); });
 - Частота на чанк (стартовое предложение: floor ~12, ceiling ~8, large ~1–2; подбирать по факту) и ограничение по Y (глубокий слой ≈ `-128..-30`).
 - Rotations: все 4 по умолчанию — ок?
 
+**Реализовано (26.12.2026, 6 шаблонов из `scripts/local/strucrures/`):**
+- `kubejs/data/drp/structures/crystal_depths/{blue,red,white}_{small,medium}_crystal.nbt` — скопированы 1:1.
+  - В NBT только блоки кристаллов (`kubejs:*_twilight_crystal_block`), пустые клетки бокса отсутствуют в `blocks` → **не затираются** при установке.
+  - Форма: `small` 3×3×3 (h=3), `medium` 5×5×5 (h=5), обе растут вверх от `y=0` (крепление к полу). Поэтому настроена **только категория floor**; потолок/крупные не делались (для потолка нужны перевёрнутые шаблоны).
+- Configured: `drp:crystal_depths_crystals_small` (blue/red/white_small, weight 1) и `drp:crystal_depths_crystals_medium` (blue/red/white_medium, weight 1); `rotations` не заданы → все 4 по умолчанию.
+- Placed: `count` = 12 (small) и 3 (medium); `in_square` → `height_range` `above_bottom:0 .. absolute:-30` → `environment_scan` down (12, allowed air, target solid) → `random_offset` y `+1` → `biome`.
+- Biome modifier: `add_crystal_depths_features.json` — оба placed в `drp:crystal_depths`, step `underground_decoration`.
+- Не подключено к `darkerdepths:glowshroom_forest` (при желании — добавить биом в `biomes`).
+- Проверка: JSON валидны; в мире `/place feature drp:crystal_depths_crystals_small` (и `_medium`) в глубокой пещере, затем новые чанки.
+
 
 
 
@@ -514,7 +524,7 @@ GTCEuServerEvents.fluidVeins(event => { DRPFluidVeinsEvent(event); });
 ## 9.4. Что сделать дальше (next steps)
 
 1. Запустить игру и проверить после `7d868f2`/`cfe6724`: в startup-логе KubeJS нет `Duplicate key`/`IllegalArgumentException`; блоки `kubejs:blue_twilight_crystal_block` (и white/red) с плейсхолдер-текстурами видны; предметы `kubejs:*_twilight_crystal_shard` зарегистрированы (иконок/моделей у них пока нет — заглушки не создавались).
-2. Кристальные структуры по §8.13 (не начато): ждём от пользователя список/файлы `.nbt` в `kubejs/data/drp/structures/crystal_depths/`; затем configured_feature + placed_feature с `minecraft:template` (VanillaBackport) и biome_modifier `forge:add_features` на шаге `underground_decoration` для `drp:crystal_depths` (и при желании `darkerdepths:glowshroom_forest`). Параметры из §8.13.2 (частота, Y-диапазон, rotations) — уточнить у пользователя.
+2. Кристальные структуры по §8.13 — **реализовано 26.12.2026** (floor small/medium, шаблоны из `scripts/local/strucrures/`): `kubejs/data/drp/structures/crystal_depths/*.nbt`, `configured_feature/crystal_depths_crystals_{small,medium}.json`, `placed_feature/crystal_depths_crystals_{small,medium}.json`, `forge/biome_modifier/add_crystal_depths_features.json` (только `drp:crystal_depths`, step `underground_decoration`). Детали и defaults — в конце §8.13. Осталось: проверить в игре (`/place feature` + новые чанки), при желании — потолочные/крупные шаблоны, частоты, подключение к `glowshroom_forest`.
 3. Пещеры: по ответу пользователя либо ничего, либо аккуратно тюнить только `tf_caves`/`highland_caves` (не `thornlands`).
 4. Спросить про `scripts/gen-block-texture.js` в git.
 5. По завершении — мерж `2.x_worldgen_feature` → `dev_2.x` и push.

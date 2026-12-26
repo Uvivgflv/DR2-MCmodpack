@@ -24,13 +24,25 @@ global.DRP_BLOCKS = [
 global.DRP_DECOR_BLOCKS = [
     {name: 'blue_twilight_crystal_block', tag: 'decorative', classify: 'decompose'},
     {name: 'white_twilight_crystal_block', tag: 'decorative', classify: 'decompose'},
-    {name: 'red_twilight_crystal_block', tag: 'decorative', classify: 'decompose'}
+    {name: 'red_twilight_crystal_block', tag: 'decorative', classify: 'decompose'},
+    {name: 'metal_scrap', tag: 'decorative', classify: 'decompose'},
+    {name: 'rust_depthrock', tag: 'decorative', classify: 'decompose'}
+];
+
+global.DRP_HEAT_PROVIDE_BLOCKS = [
+    {name: 'hot_thick_oil', tag: 'heat_provider', classify: 'decompose', stepDamage: 2}
 ];
 //#endregion
 
 //#region OreRemove
 global.ORE_LIST_REMOVE = [
     'undergarden:depthrock_regalium_ore',
-    'undergarden:shiverstone_regalium_ore'
+    'undergarden:shiverstone_regalium_ore',
+    'dungeons_and_combat:titanium_ore',
+    'dungeons_and_combat:silver_ore',
+    'create:zinc_ore',
+    'malum:soulstone_ore',
+    'malum:deepslate_quartz_ore',
+    'malum:cthonic_gold_ore'
 ];
 //#endregion
